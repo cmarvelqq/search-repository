@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资源分享 - YuuToo资源导航站</title>
+  <meta name="description" content="资源分享专区：期刊杂志等资源，按期刊名分类整理。">
+  <meta name="theme-color" content="#16181d">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .rs-main { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+    .rs-card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 28px 30px 34px; }
+    .rs-h1 { font-size: 26px; margin: 0 0 10px; color: var(--ink); }
+    .rs-lead { color: var(--sub); line-height: 1.8; margin: 0 0 8px; }
+    .rs-cat { margin: 30px 0 20px; }
+    .rs-cat > h2 { font-size: 19px; margin: 0 0 16px; padding-left: 12px; border-left: 4px solid var(--accent); color: var(--ink); }
+    .rs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .rs-jrnl { display: block; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-decoration: none; color: var(--ink); background: var(--surface); transition: box-shadow .15s, transform .15s; }
+    .rs-jrnl:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+    .rs-cover { width: 100%; height: 170px; object-fit: cover; object-position: top center; display: block; background: var(--chip); }
+    /* 成人向期刊封面：毛玻璃遮罩，详情页才清晰 */
+    .rs-cover-wrap { position: relative; overflow: hidden; background: var(--chip); }
+    .rs-cover-blur { filter: blur(20px) saturate(.85); transform: scale(1.15); }
+    .rs-adult-mask {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(10,12,16,.28);
+      -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+      color: #fff; font-size: 13px; font-weight: 600; letter-spacing: .5px;
+      text-shadow: 0 1px 8px rgba(0,0,0,.65);
+      transition: background .15s;
+    }
+    .rs-jrnl:hover .rs-adult-mask { background: rgba(10,12,16,.16); }
+    .rs-cover-ph { height: 170px; display: flex; align-items: center; justify-content: center; background: var(--chip); color: var(--sub); font-size: 15px; }
+    .rs-jrnl-body { padding: 14px 16px 16px; }
+    .rs-jrnl-name { font-size: 17px; font-weight: 600; }
+    .rs-jrnl:hover .rs-jrnl-name { color: var(--accent); }
+    .rs-jrnl-meta { margin-top: 6px; font-size: 12px; color: var(--sub); }
+    .rs-empty { padding: 20px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--sub); text-align: center; font-size: 14px; }
+  </style>
+</head>
+<body class="coop-page">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="top-logo" href="index.html" title="返回首页">
+        <span class="top-logo-mark">YT</span>
+        <span>YuuToo资源导航站</span>
+      </a>
+      <nav class="top-menu" aria-label="顶部导航">
+        <a href="index.html" class="top-link">首页</a>
+        <a href="index.html#sec-1" class="top-link">AI工具</a>
+        <a href="yingshi.html" class="top-link">影视分享</a>
+        <a href="res.html" class="top-link active">资源分享</a>
+        <a href="coop.html" class="top-link">商务合作</a>
+      </nav>
+      <div class="top-actions">
+        <button id="themeBtn" class="top-icon" type="button" title="切换浅色模式" aria-label="切换浅色模式">☀️</button>
+        <span class="top-user" title="用户">👤</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="rs-main">
+    <article class="rs-card">
+      <h1 class="rs-h1">📦 资源分享</h1>
+      <p class="rs-lead">各类资源按小类、期刊名整理。点击期刊卡片查看详细内容与下载链接，内容持续完善中。</p>
+      <div id="rsCats"></div>
+    </article>
+
+    <footer class="coop-footer">
+      <a href="index.html">← 返回首页</a><span>·</span><a href="#topbar">回到顶部</a>
+      <p>YuuToo资源导航站 · 资源分享专区</p>
+    </footer>
+  </main>
+
+  <script src="assets/rs.js"></script>
+  <script>
+    (function () {
+      var DATA = window.RS_DATA || [];
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+      document.getElementById('rsCats').innerHTML = DATA.map(function (cat) {
+        var cards = (cat.jrnls || []).map(function (j) {
+          var cover = (j.images && j.images.length)
+            ? '<div class="rs-cover-wrap">' +
+                '<img class="rs-cover' + (j.adult ? ' rs-cover-blur' : '') + '" src="' + esc(j.images[0]) + '" alt="' + esc(j.name) + '" loading="lazy">' +
+                (j.adult ? '<span class="rs-adult-mask">🔞 点击查看</span>' : '') +
+              '</div>'
+            : '<div class="rs-cover-ph">暂无图片</div>';
+          var cnt = (j.images || []).length ? ' · ' + j.images.length + ' 张图片' : '';
+          return '<a class="rs-jrnl" href="res-detail.html?id=' + encodeURIComponent(j.id) + '">' +
+                   cover +
+                   '<div class="rs-jrnl-body">' +
+                     '<div class="rs-jrnl-name">' + esc(j.name) + '</div>' +
+                     '<div class="rs-jrnl-meta">' + esc(j.date) + cnt + '</div>' +
+                   '</div>' +
+                 '</a>';
+        }).join('');
+        return '<section class="rs-cat" id="rs-' + esc(cat.name) + '">' +
+                 '<h2>' + esc(cat.name) + '（' + (cat.jrnls || []).length + '）</h2>' +
+                 '<div class="rs-grid">' + (cards || '<div class="rs-empty">暂无内容</div>') + '</div>' +
+               '</section>';
+      }).join('');
+
+      var root = document.documentElement, btn = document.getElementById('themeBtn');
+      var meta = document.querySelector('meta[name="theme-color"]'), t = 'dark';
+      try { t = localStorage.getItem('nav.theme') || 'dark'; } catch (e) {}
+      function apply(v) { root.setAttribute('data-theme', v); if (btn) btn.textContent = v === 'dark' ? '☀️' : '🌙'; if (meta) meta.setAttribute('content', v === 'dark' ? '#16181d' : '#ffffff'); }
+      apply(t);
+      if (btn) btn.addEventListener('click', function () { t = t === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('nav.theme', t); } catch (e) {} apply(t); });
+    })();
+  </script>
+</body>
+</html>

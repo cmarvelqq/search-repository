@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资源详情 - 影视分享 - YuuToo资源导航站</title>
+  <meta name="theme-color" content="#16181d">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    /* 详情页样式（沿用全站主题变量） */
+    .ys-main { max-width: 860px; margin: 0 auto; padding: 24px 20px 60px; }
+    .ys-card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 30px 34px 40px; }
+    .crumb { font-size: 13px; color: var(--sub); margin-bottom: 16px; }
+    .crumb a { color: var(--sub); text-decoration: none; }
+    .crumb a:hover { color: var(--accent); }
+    .ys-h1 { font-size: 24px; line-height: 1.45; margin: 0 0 12px; color: var(--ink); }
+    .ys-meta { font-size: 13px; color: var(--sub); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+    .ys-intro { margin: 20px 0 8px; font-size: 15px; color: var(--ink); line-height: 1.7; }
+    .ys-specs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
+    .ys-spec { padding: 4px 12px; border-radius: 6px; background: var(--chip); color: var(--sub); font-size: 12px; }
+    .ys-desc { white-space: pre-wrap; line-height: 1.9; color: var(--ink); font-size: 15px; margin: 8px 0 28px; }
+    .ys-pans-title { font-size: 18px; margin: 28px 0 14px; padding-left: 12px; border-left: 4px solid var(--accent); color: var(--ink); }
+    .ys-pan { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
+    .ys-pan-name { font-weight: 600; color: var(--ink); min-width: 80px; }
+    .ys-pan-link { flex: 1; min-width: 200px; word-break: break-all; color: var(--accent); text-decoration: none; font-size: 14px; }
+    .ys-pan-link:hover { text-decoration: underline; }
+    .ys-pan-code { font-size: 13px; color: var(--sub); }
+    .ys-pan-code b { color: var(--ink); }
+    .ys-copy { padding: 6px 14px; border: 1px solid var(--accent); color: var(--accent); background: transparent; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .ys-copy:hover { background: var(--accent-soft); }
+    .ys-back { display: inline-block; margin-top: 24px; color: var(--accent); text-decoration: none; }
+    .ys-back:hover { text-decoration: underline; }
+    .ys-notfound { text-align: center; padding: 60px 20px; color: var(--sub); }
+  </style>
+</head>
+<body class="coop-page">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="top-logo" href="index.html" title="返回首页">
+        <span class="top-logo-mark">YT</span>
+        <span>YuuToo资源导航站</span>
+      </a>
+      <nav class="top-menu" aria-label="顶部导航">
+        <a href="index.html" class="top-link">首页</a>
+        <a href="index.html#sec-0" class="top-link">AI工具</a>
+        <a href="yingshi.html" class="top-link active">影视分享</a>
+        <a href="coop.html" class="top-link">商务合作</a>
+      </nav>
+      <div class="top-actions">
+        <button id="themeBtn" class="top-icon" type="button" title="切换浅色模式" aria-label="切换浅色模式">☀️</button>
+        <span class="top-user" title="用户">👤</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="ys-main">
+    <article class="ys-card" id="detailCard"></article>
+    <footer class="coop-footer">
+      <a href="yingshi.html">← 返回影视分享</a>
+      <span>·</span>
+      <a href="index.html">回到首页</a>
+      <p>YuuToo资源导航站 · 影视分享专区</p>
+    </footer>
+  </main>
+
+  <script src="assets/ys.js"></script>
+  <script>
+    (function () {
+      var DATA = window.YS_RESOURCES || [];
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+      var id = new URLSearchParams(location.search).get('id');
+      var r = DATA.filter(function (x) { return x.id === id; })[0];
+      var card = document.getElementById('detailCard');
+
+      if (!r) {
+        card.innerHTML = '<div class="ys-notfound"><h2>未找到该资源</h2><p>链接可能已失效或资源尚未添加。</p><a class="ys-back" href="yingshi.html">← 返回影视分享</a></div>';
+        return;
+      }
+
+      var specs = (r.specs || []).map(function (s) { return '<span class="ys-spec">' + esc(s) + '</span>'; }).join('');
+      var pans = (r.pans || []).map(function (p) {
+        var code = p.code ? '<span class="ys-pan-code">提取码：<b>' + esc(p.code) + '</b></span>' : '';
+        return '<div class="ys-pan">' +
+                 '<span class="ys-pan-name">' + esc(p.name) + '</span>' +
+                 '<a class="ys-pan-link" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url) + '</a>' +
+                 code +
+                 '<button class="ys-copy" type="button" data-url="' + esc(p.url) + '">复制链接</button>' +
+               '</div>';
+      }).join('');
+
+      card.innerHTML =
+        '<div class="crumb"><a href="yingshi.html">影视分享</a> / <a href="yingshi.html#ys-' + encodeURIComponent(r.cat) + '">' + esc(r.cat) + '</a> / 详情</div>' +
+        '<h1 class="ys-h1">' + esc(r.title) + '</h1>' +
+        '<div class="ys-meta">Date：' + esc(r.date) + '　分类：' + esc(r.cat) + '</div>' +
+        '<div class="ys-intro">' + esc(r.intro || '') + '</div>' +
+        (specs ? '<div class="ys-specs">' + specs + '</div>' : '') +
+        '<div class="ys-desc">' + esc(r.desc || '') + '</div>' +
+        '<h2 class="ys-pans-title">网盘链接</h2>' +
+        (pans || '<div class="ys-empty">暂无网盘链接</div>') +
+        '<a class="ys-back" href="yingshi.html">← 返回影视分享</a>';
+
+      // 复制链接
+      card.addEventListener('click', function (e) {
+        var btn = e.target.closest('.ys-copy');
+        if (!btn) return;
+        var url = btn.getAttribute('data-url');
+        var done = function () { var old = btn.textContent; btn.textContent = '已复制 ✓'; setTimeout(function () { btn.textContent = old; }, 1500); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () { fallbackCopy(url, done); });
+        } else { fallbackCopy(url, done); }
+      });
+      function fallbackCopy(text, cb) {
+        var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); cb(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // 主题切换
+      var root = document.documentElement;
+      var btnT = document.getElementById('themeBtn');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var t = 'dark';
+      try { t = localStorage.getItem('nav.theme') || 'dark'; } catch (e) {}
+      function apply(v) {
+        root.setAttribute('data-theme', v);
+        if (btnT) btnT.textContent = v === 'dark' ? '☀️' : '🌙';
+        if (meta) meta.setAttribute('content', v === 'dark' ? '#16181d' : '#ffffff');
+      }
+      apply(t);
+      if (btnT) btnT.addEventListener('click', function () {
+        t = t === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('nav.theme', t); } catch (e) {}
+        apply(t);
+      });
+    })();
+  </script>
+</body>
+</html>

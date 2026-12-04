@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 背景圆角正方形 - 黑色 -->
+  <rect x="8" y="8" width="84" height="84" rx="20" fill="#18181b"/>
+  
+  <!-- SK 文字 -->
+  <text x="50" y="62" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="700" fill="white" text-anchor="middle">SK</text>
+</svg>

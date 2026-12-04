@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YuuToo资源导航站 - 精选AI工具排行榜_一键直达</title>
+  <meta name="description" content="精选AI工具与资源导航站，涵盖AI写作、绘画、视频、编程、办公等分类，一键直达。">
+  <meta name="keywords" content="yuutoo,AI工具导航,AI写作,AI绘画,AI视频,AI编程,网址导航">
+  <meta name="theme-color" content="#16181d">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- 顶部导航条 -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="top-logo" href="#" title="回到顶部">
+        <span class="top-logo-mark">YT</span>
+        <span>YuuToo资源导航站</span>
+      </a>
+      <nav class="top-menu" aria-label="顶部导航">
+        <a href="#" class="top-link">首页</a>
+        <a href="#sec-1" class="top-link">AI工具</a>
+        <a href="yingshi.html" class="top-link">影视分享</a>
+        <a href="res.html" class="top-link">资源分享</a>
+        <a href="coop.html" class="top-link">商务合作</a>
+      </nav>
+      <div class="top-actions">
+        <button id="themeBtn" class="top-icon" type="button" title="切换浅色模式" aria-label="切换浅色模式">☀️</button>
+        <span class="top-user" title="用户">👤</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 左侧分类侧栏 -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <nav class="side-nav" id="sideNav" aria-label="站点分类"></nav>
+    </div>
+  </aside>
+
+  <!-- 移动端侧栏遮罩 -->
+  <div class="mask" id="mask"></div>
+
+  <!-- 右侧主内容 -->
+  <div class="main" id="main">
+    <button class="menu-btn" id="menuBtn" type="button" title="展开菜单" aria-label="展开菜单">☰</button>
+
+    <!-- 顶部 Banner + 搜索区 -->
+    <section class="hero" id="hero">
+      <!-- 科技感背景装饰 -->
+      <div class="hero-fx" aria-hidden="true">
+        <span class="hero-grid"></span>
+        <span class="hero-glow g1"></span>
+        <span class="hero-glow g2"></span>
+        <span class="hero-glow g3"></span>
+        <span class="hero-scan"></span>
+        <span class="hero-beam"></span>
+      </div>
+
+      <div class="hero-inner">
+        <p class="hero-eyebrow"><span class="hero-dot"></span>YUUTOO · AI TOOL NAVIGATION</p>
+        <h1 class="hero-logo">
+          <span class="hero-logo-mark">YT</span>
+          <span class="hero-name"><em>YuuToo</em>资源导航站</span>
+        </h1>
+        <p class="hero-sub">汇聚全球 AI 工具 · 2100+ 精选站点一键直达</p>
+
+        <!-- 一级搜索分组 -->
+        <div class="search-tabs" id="searchTabs" role="tablist" aria-label="搜索分类"></div>
+
+        <!-- 搜索框 -->
+        <form class="search-box" id="searchForm">
+          <input id="kw" type="text" placeholder="站内搜索：输入工具名即可，如 deepseek" autocomplete="off" aria-label="搜索关键词">
+          <button class="search-clear" id="clearBtn" type="button" title="清空" aria-label="清空关键词">✕</button>
+          <button class="search-go" type="submit" title="搜索" aria-label="搜索">🔍</button>
+        </form>
+
+        <!-- 二级搜索引擎 -->
+        <div class="engine-list" id="engineList" role="tablist" aria-label="选择搜索引擎"></div>
+        <p class="search-tip">按 <kbd>/</kbd> 聚焦搜索框 · 点击卡片可带词直达对应网站</p>
+      </div>
+    </section>
+
+    <!-- 分区卡片，由 JS 渲染 -->
+    <div class="content" id="sections"></div>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="#hero">回到顶部</a><span>·</span>
+        <a href="yingshi.html">影视分享</a><span>·</span>
+        <a href="res.html">资源分享</a><span>·</span>
+        <a href="coop.html">商务合作</a>
+      </div>
+      <p>YuuToo资源导航站 · 持续整理中</p>
+    </footer>
+  </div>
+
+  <!-- 右侧浮动热门标签 -->
+  <aside class="hot-tags" id="hotTags" aria-label="热门标签">
+    <div class="hot-head">
+      <span class="hot-title"><span class="hot-ico">🏷</span>热门标签</span>
+      <button class="hot-close" id="hotClose" type="button" title="收起" aria-label="收起热门标签">✕</button>
+    </div>
+    <div class="hot-list" id="hotList"></div>
+  </aside>
+  <button class="hot-open" id="hotOpen" type="button" title="展开热门标签" aria-label="展开热门标签">🏷</button>
+
+  <script src="assets/sites.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- 霓虹彩虹渐变（调暗版） -->
+    <linearGradient id="flatGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#D9006F;stop-opacity:1" />
+      <stop offset="20%" style="stop-color:#D900D9;stop-opacity:1" />
+      <stop offset="40%" style="stop-color:#00CCD9;stop-opacity:1" />
+      <stop offset="60%" style="stop-color:#00D966;stop-opacity:1" />
+      <stop offset="80%" style="stop-color:#D9D900;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D90000;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 立体白色渐变 -->
+    <linearGradient id="textRainbow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFFFFF;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#F5F5F5;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E8E8E8;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- 光泽渐变 -->
+    <radialGradient id="glossGradient" cx="40%" cy="30%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.5" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.2" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0" />
+    </radialGradient>
+    
+    <!-- 文字发光效果 -->
+    <filter id="textGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <!-- 文字阴影效果 -->
+    <filter id="textShadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <!-- 圆形背景 -->
+  <circle cx="100" cy="100" r="95" fill="url(#flatGradient)"/>
+  
+  <!-- 光泽效果 -->
+  <circle cx="100" cy="100" r="95" fill="url(#glossGradient)"/>
+  
+  <!-- 多层装饰圆环 -->
+  <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5"/>
+  <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+  
+  <!-- 云朵图标 - 底部装饰 -->
+  <g transform="translate(100, 155)" opacity="0.35">
+    <path d="M -12 0 Q -15 -3, -12 -6 Q -6 -9, 0 -6 Q 6 -9, 12 -6 Q 15 -9, 18 -3 Q 16 3, 9 3 L -6 3 Q -12 3, -12 0 Z" 
+          fill="white"/>
+  </g>
+  
+  <!-- 文字内容 - 立体白色效果 -->
+  <g>
+    <!-- "夸" 字 - 多层阴影营造立体感 -->
+    <text x="100" y="75" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="82" font-weight="900" fill="rgba(0,0,0,0.5)" text-anchor="middle" dominant-baseline="middle">夸</text>
+    <text x="100" y="74" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="82" font-weight="900" fill="rgba(0,0,0,0.6)" text-anchor="middle" dominant-baseline="middle">夸</text>
+    <text x="100" y="73" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="82" font-weight="900" fill="rgba(0,0,0,0.7)" text-anchor="middle" dominant-baseline="middle">夸</text>
+    <text x="100" y="72" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="82" font-weight="900" fill="rgba(0,0,0,0.8)" text-anchor="middle" dominant-baseline="middle">夸</text>
+    <!-- "夸" 字 - 主体白色渐变 -->
+    <text x="100" y="67" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="82" font-weight="900" fill="url(#textRainbow)" text-anchor="middle" dominant-baseline="middle" filter="url(#textGlow)">夸</text>
+    <!-- "夸" 字 - 顶部高光 -->
+    <text x="100" y="66" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="82" font-weight="900" fill="rgba(255,255,255,0.4)" text-anchor="middle" dominant-baseline="middle" opacity="0.6">夸</text>
+    
+    <!-- "搜搜" 二字 - 多层阴影营造立体感 -->
+    <text x="100" y="149" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="64" font-weight="900" fill="rgba(0,0,0,0.5)" text-anchor="middle" dominant-baseline="middle" letter-spacing="12">搜搜</text>
+    <text x="100" y="148" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="64" font-weight="900" fill="rgba(0,0,0,0.6)" text-anchor="middle" dominant-baseline="middle" letter-spacing="12">搜搜</text>
+    <text x="100" y="147" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="64" font-weight="900" fill="rgba(0,0,0,0.7)" text-anchor="middle" dominant-baseline="middle" letter-spacing="12">搜搜</text>
+    <text x="100" y="146" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="64" font-weight="900" fill="rgba(0,0,0,0.8)" text-anchor="middle" dominant-baseline="middle" letter-spacing="12">搜搜</text>
+    <!-- "搜搜" 二字 - 主体白色渐变 -->
+    <text x="100" y="141" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="64" font-weight="900" fill="url(#textRainbow)" text-anchor="middle" dominant-baseline="middle" letter-spacing="12" filter="url(#textGlow)">搜搜</text>
+    <!-- "搜搜" 二字 - 顶部高光 -->
+    <text x="100" y="140" font-family="Microsoft YaHei, SimHei, Arial, sans-serif" font-size="64" font-weight="900" fill="rgba(255,255,255,0.4)" text-anchor="middle" dominant-baseline="middle" letter-spacing="12" opacity="0.6">搜搜</text>
+  </g>
+</svg>

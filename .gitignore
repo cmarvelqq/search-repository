@@ -1,0 +1,14 @@
+# 备份与临时文件
+_backup_*
+*.bak
+*.tmp
+*.log
+
+# 项目文档（不上传到网站）
+*.md
+!README.md
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
