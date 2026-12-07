@@ -129,6 +129,7 @@
     renderSearchTabs();
     renderEngines();
     syncPlaceholder();
+    if (panel) hidePanel();
     if (curEngine() && curEngine().type === 'local') applyLocalFilter(kwInput.value.trim());
     else clearFilter();
   });
@@ -150,6 +151,7 @@
     state.engineId = btn.dataset.id;
     renderEngines();
     syncPlaceholder();
+    if (panel) hidePanel();
     if (curEngine() && curEngine().type === 'local') applyLocalFilter(kwInput.value.trim());
     else clearFilter();
   });
@@ -336,14 +338,135 @@
   $('#hotOpen').addEventListener('click', function () { setHot(true); });
 
   /* ---------- 搜索 ---------- */
+  var panel = $('#searchPanel');
+  var spList = $('#spList');
+  var spCount = $('#spCount');
+  var spTitle = $('#spTitle');
+  var MAX_RESULT = 40;
+  var resultSites = [];   // 当前面板里的站点（与条目一一对应）
+  var selIdx = -1;
+
   function syncClear() { clearBtn.classList.toggle('show', !!kwInput.value); }
+
+  // 关键词高亮：先转义再包 <mark>，避免 XSS
+  function highlight(text, key) {
+    var safe = esc(text);
+    if (!key) return safe;
+    var safeKey = esc(key).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    try { return safe.replace(new RegExp('(' + safeKey + ')', 'ig'), '<mark>$1</mark>'); }
+    catch (e) { return safe; }
+  }
+
+  function hidePanel() {
+    if (!panel) return;
+    panel.hidden = true;
+    selIdx = -1;
+    resultSites = [];
+  }
+  function setSel(idx) {
+    var items = $$('.sp-item', spList);
+    if (!items.length) return;
+    selIdx = (idx + items.length) % items.length;
+    items.forEach(function (el, i) { el.classList.toggle('sel', i === selIdx); });
+    var cur = items[selIdx];
+    if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+  }
+
+  // 站内实时结果面板：名称命中优先，其次描述命中；最多 MAX_RESULT 条
+  function renderPanel(q) {
+    if (!panel) return;
+    if (!q) { hidePanel(); return; }
+    var en = curEngine();
+    if (!en || en.type !== 'local') { hidePanel(); return; }
+
+    var key = q.toLowerCase();
+    var nameHit = [], descHit = [];
+    var seen = {};   // 按 名称+网址 去重：同一站点跨分类只留一条
+    SITES.forEach(function (s) {
+      var n = (s.name || '').toLowerCase();
+      var d = (s.desc || '').toLowerCase();
+      var isName = n.indexOf(key) !== -1;
+      var isDesc = !isName && d.indexOf(key) !== -1;
+      if (!isName && !isDesc) return;
+      var uniq = (s.name || '') + '|' + (s.href || '');
+      if (seen[uniq]) return;
+      seen[uniq] = 1;
+      if (isName) nameHit.push(s); else descHit.push(s);
+    });
+    var all = nameHit.concat(descHit);
+    resultSites = all.slice(0, MAX_RESULT);
+
+    spTitle.textContent = '“' + q + '” 的站内结果';
+    spCount.textContent = all.length
+      ? '共 ' + all.length + ' 条' + (all.length > MAX_RESULT ? ' · 显示前 ' + MAX_RESULT : '')
+      : '无匹配';
+
+    if (!all.length) {
+      spList.innerHTML = '<div class="sp-empty">没有找到与 “' + esc(q) + '” 相关的站点<br>' +
+        '换个关键词，或点击上方「搜索 / 社区」用外部引擎查找</div>';
+      panel.hidden = false;
+      return;
+    }
+
+    // 面板接管呈现，清掉卡片的 hit/dim，避免背景一片灰
+    clearFilter();
+    spList.innerHTML = resultSites.map(function (s, i) {
+      var fav = faviconURL(s);
+      var ico = fav
+        ? '<img src="' + esc(fav) + '" alt="" loading="lazy">'
+        : (s.icon || '🔗');
+      return '<a class="sp-item' + (i === 0 ? ' sel' : '') + '" href="' + esc(s.href) +
+             '" data-i="' + i + '" target="_blank" rel="noopener" role="option">' +
+               '<span class="sp-ico">' + ico + '</span>' +
+               '<span class="sp-body">' +
+                 '<span class="sp-name">' + highlight(s.name, q) + '</span>' +
+                 '<span class="sp-desc">' + highlight(s.desc || '', q) + '</span>' +
+               '</span>' +
+               '<span class="sp-grp">' + esc(s.grp || '') + '</span>' +
+             '</a>';
+    }).join('');
+    selIdx = 0;
+    panel.hidden = false;
+  }
+
+  function openResult(idx) {
+    var s = resultSites[idx];
+    if (!s) return;
+    bumpView(s.id);
+    if (/^https?:/i.test(s.href || '')) window.open(s.href, '_blank', 'noopener');
+    else if (s.href) window.location.href = s.href;
+  }
+
+  if (panel) {
+    spList.addEventListener('click', function (e) {
+      var item = e.target.closest('.sp-item');
+      if (!item) return;
+      e.preventDefault();
+      openResult(Number(item.dataset.i));
+    });
+    spList.addEventListener('mousemove', function (e) {
+      var item = e.target.closest('.sp-item');
+      if (!item) return;
+      var i = Number(item.dataset.i);
+      if (i !== selIdx) setSel(i);
+    });
+    $('#spClose').addEventListener('click', function () { hidePanel(); kwInput.focus(); });
+    // 点击面板外部关闭
+    document.addEventListener('click', function (e) {
+      if (!panel.hidden && !$('#searchForm').contains(e.target)) hidePanel();
+    });
+  }
+
   kwInput.addEventListener('input', function () {
     syncClear();
     var en = curEngine();
-    if (en && en.type === 'local') applyLocalFilter(kwInput.value.trim());
+    if (en && en.type === 'local') {
+      applyLocalFilter(kwInput.value.trim());
+      renderPanel(kwInput.value.trim());
+    } else hidePanel();
   });
   clearBtn.addEventListener('click', function () {
-    kwInput.value = ''; syncClear(); clearFilter(); kwInput.focus();
+    kwInput.value = ''; syncClear(); clearFilter(); hidePanel(); kwInput.focus();
   });
 
   function applyLocalFilter(kw) {
@@ -366,10 +489,11 @@
     if (!en) return;
     if (en.type === 'local') {
       applyLocalFilter(q);
-      var first = $('.card.hit');
-      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderPanel(q);
+      if (resultSites.length) openResult(0);   // 回车直接打开第一条
       return;
     }
+    hidePanel();
     var url = en.url && en.url.indexOf('{q}') !== -1
       ? en.url.replace('{q}', encodeURIComponent(q)) : en.url;
     if (url) window.open(url, '_blank', 'noopener');
@@ -381,7 +505,16 @@
     if (e.key === '/' && document.activeElement !== kwInput) {
       e.preventDefault(); kwInput.focus(); kwInput.select();
     }
+    // 面板打开时：上下键选择、Enter 打开、Esc 关闭
+    if (panel && !panel.hidden && resultSites.length) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); setSel(selIdx + 1); return; }
+      if (e.key === 'ArrowUp') { e.preventDefault(); setSel(selIdx - 1); return; }
+      if (e.key === 'Enter' && document.activeElement === kwInput && selIdx >= 0) {
+        e.preventDefault(); openResult(selIdx); return;
+      }
+    }
     if (e.key === 'Escape' && document.activeElement === kwInput) {
+      if (panel && !panel.hidden) { hidePanel(); return; }
       kwInput.value = ''; syncClear(); clearFilter(); kwInput.blur();
     }
   });
