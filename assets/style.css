@@ -491,7 +491,8 @@ kbd {
 .section-ico { font-size: 16px; }
 .section-title { font-size: 16px; font-weight: 600; }
 .section-count { color: var(--sub); font-size: 12px; margin-left: 2px; }
-.section-more { margin-left: auto; color: var(--accent); font-size: 12px; }
+.section-more { margin-left: auto; color: var(--accent); font-size: 12px; cursor: pointer; white-space: nowrap; background: none; border: 0; padding: 0; font-family: inherit; }
+.section-more:hover { text-decoration: underline; }
 
 /* 子分类标签行：灰色胶囊，选中态红色高亮（仿原站） */
 .sub-tabs {
@@ -521,6 +522,7 @@ kbd {
   font-weight: 500;
 }
 .card.sub-hide { display: none; }
+.card.fold-hide { display: none; }
 
 .grid {
   display: grid;

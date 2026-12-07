@@ -218,13 +218,49 @@
                  '<span class="section-ico">' + groupIcon(g) + '</span>' +
                  '<span class="section-title">' + name + '</span>' +
                  '<span class="section-count">' + list.length + ' 个</span>' +
-                 '<a class="section-more" href="#hero">more+</a>' +
+                 '<button class="section-more" type="button" aria-expanded="false">more+</button>' +
                '</div>' +
                subTabsHtml +
                '<div class="grid">' + cards + '</div>' +
              '</section>';
     }).join('');
   }
+
+  /* ---------- 每个分区默认只显示前 2 排，more+ 展开 ---------- */
+  function colCount(grid) {
+    // 实测第一行卡片数量：暂时取消折叠，数 offsetTop 相同的卡片
+    var cards = $$('.card', grid).filter(function (c) { return !c.classList.contains('sub-hide'); });
+    if (!cards.length) return 1;
+    var saved = cards.map(function (c) { return c.classList.contains('fold-hide'); });
+    cards.forEach(function (c) { c.classList.remove('fold-hide'); });
+    var firstTop = cards[0].offsetTop, n = 0;
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].offsetTop === firstTop) n++; else break;
+    }
+    cards.forEach(function (c, i) { if (saved[i]) c.classList.add('fold-hide'); });
+    return n || 1;
+  }
+  function applyFold(sec) {
+    if (!sec) return;
+    var grid = sec.querySelector('.grid');
+    var more = sec.querySelector('.section-more');
+    if (!grid || !more) return;
+    // 当前子栏目下可见的卡片（不含被 sub-hide 的）
+    var visible = $$('.card', sec).filter(function (c) { return !c.classList.contains('sub-hide'); });
+    var limit = colCount(grid) * 2;
+    var expanded = sec.classList.contains('expanded');
+    $$('.card', sec).forEach(function (c) {
+      // 非当前子栏目卡片清掉折叠标记，避免切换后残留
+      if (c.classList.contains('sub-hide')) { c.classList.remove('fold-hide'); return; }
+      var idx = visible.indexOf(c);
+      c.classList.toggle('fold-hide', !expanded && idx >= limit);
+    });
+    var canFold = visible.length > limit;
+    more.style.display = canFold ? '' : 'none';
+    more.textContent = expanded ? '收起 −' : 'more+';
+    more.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+  function applyAllFolds() { $$('.section').forEach(applyFold); }
 
   /* 卡片点击：浏览量 +1，站内模式下带词跳转 */
   $('#sections').addEventListener('click', function (e) {
@@ -256,6 +292,7 @@
     tab.classList.add('active');
     cards.forEach(function (c) { c.classList.toggle('sub-hide', c.dataset.sub !== sub); });
     clearFilter(); // 与站内关键词筛选互不干扰
+    applyFold(sec); // 切换子栏目后按现有列数重新折叠到前 2 排
   }
 
   // 悬停切换：鼠标移到有本地数据的标签上即切换卡片
@@ -290,6 +327,24 @@
     $$('.sub-tab', sec).forEach(function (t) { t.classList.remove('active'); });
     tab.classList.add('active');
   }
+
+  /* more+ / 收起：展开或折叠本分区卡片 */
+  $('#sections').addEventListener('click', function (e) {
+    var more = e.target.closest('.section-more');
+    if (!more) return;
+    e.preventDefault();
+    var sec = more.closest('.section');
+    if (!sec) return;
+    sec.classList.toggle('expanded');
+    applyFold(sec);
+  });
+
+  /* 视口变化会改变 grid 列数，重算「2 排」阈值 */
+  var foldTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(foldTimer);
+    foldTimer = setTimeout(applyAllFolds, 180);
+  }, { passive: true });
 
   /* ---------- 右侧浮动热门标签 ---------- */
   var HOT_MAX = 24;
@@ -546,6 +601,7 @@
   renderSearchTabs();
   renderEngines();
   renderSections();
+  applyAllFolds();
   renderHotTags();
   syncPlaceholder();
   syncClear();
