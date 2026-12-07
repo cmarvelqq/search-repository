@@ -412,6 +412,22 @@
     catch (e) { return safe; }
   }
 
+  // 面板挂在 body 层，按搜索框的视口坐标定位在正下方
+  function positionPanel() {
+    if (!panel || panel.hidden) return;
+    var r = kwInput.getBoundingClientRect();
+    var maxW = Math.min(680, window.innerWidth - 32);
+    var left = Math.max(16, Math.min(r.left + r.width / 2 - maxW / 2, window.innerWidth - maxW - 16));
+    var top = r.bottom + 8;
+    var bottomLimit = window.innerHeight - 16;
+    panel.style.width = maxW + 'px';
+    panel.style.left = left + 'px';
+    // 下方空间不足时上移到搜索框上方
+    if (top + Math.min(panel.offsetHeight, 420) > bottomLimit && r.top > panel.offsetHeight + 16) {
+      top = r.top - panel.offsetHeight - 8;
+    }
+    panel.style.top = top + 'px';
+  }
   function hidePanel() {
     if (!panel) return;
     panel.hidden = true;
@@ -460,6 +476,7 @@
       spList.innerHTML = '<div class="sp-empty">没有找到与 “' + esc(q) + '” 相关的站点<br>' +
         '换个关键词，或点击上方「搜索 / 社区」用外部引擎查找</div>';
       panel.hidden = false;
+      positionPanel();
       return;
     }
 
@@ -482,6 +499,7 @@
     }).join('');
     selIdx = 0;
     panel.hidden = false;
+    positionPanel();
   }
 
   function openResult(idx) {
@@ -506,10 +524,13 @@
       if (i !== selIdx) setSel(i);
     });
     $('#spClose').addEventListener('click', function () { hidePanel(); kwInput.focus(); });
-    // 点击面板外部关闭
+    // 点击面板外部关闭（面板已移到 body，需同时排除面板自身）
     document.addEventListener('click', function (e) {
-      if (!panel.hidden && !$('#searchForm').contains(e.target)) hidePanel();
+      if (!panel.hidden && !$('#searchForm').contains(e.target) && !panel.contains(e.target)) hidePanel();
     });
+    // 搜索框滚动/窗口缩放时面板跟随
+    window.addEventListener('scroll', function () { if (!panel.hidden) positionPanel(); }, { passive: true });
+    window.addEventListener('resize', function () { if (!panel.hidden) positionPanel(); }, { passive: true });
   }
 
   kwInput.addEventListener('input', function () {

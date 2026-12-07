@@ -81,17 +81,6 @@
           <input id="kw" type="text" placeholder="站内搜索：输入工具名即可，如 deepseek" autocomplete="off" aria-label="搜索关键词">
           <button class="search-clear" id="clearBtn" type="button" title="清空" aria-label="清空关键词">✕</button>
           <button class="search-go" type="submit" title="搜索" aria-label="搜索">🔍</button>
-
-          <!-- 站内搜索结果面板（相对搜索框定位） -->
-          <div class="search-panel" id="searchPanel" role="listbox" aria-label="站内搜索结果" hidden>
-            <div class="sp-head">
-              <span class="sp-title" id="spTitle">搜索结果</span>
-              <span class="sp-count" id="spCount"></span>
-              <button class="sp-close" id="spClose" type="button" title="关闭" aria-label="关闭结果">✕</button>
-            </div>
-            <div class="sp-list" id="spList"></div>
-            <div class="sp-foot" id="spFoot">↑↓ 选择 · Enter 打开 · Esc 关闭</div>
-          </div>
         </form>
 
         <!-- 二级搜索引擎 -->
@@ -123,6 +112,17 @@
     <div class="hot-list" id="hotList"></div>
   </aside>
   <button class="hot-open" id="hotOpen" type="button" title="展开热门标签" aria-label="展开热门标签">🏷</button>
+
+  <!-- 站内搜索结果面板：挂在 body 层，避免被 hero 的 overflow:hidden 裁剪 -->
+  <div class="search-panel" id="searchPanel" role="listbox" aria-label="站内搜索结果" hidden>
+    <div class="sp-head">
+      <span class="sp-title" id="spTitle">搜索结果</span>
+      <span class="sp-count" id="spCount"></span>
+      <button class="sp-close" id="spClose" type="button" title="关闭" aria-label="关闭结果">✕</button>
+    </div>
+    <div class="sp-list" id="spList"></div>
+    <div class="sp-foot" id="spFoot">↑↓ 选择 · Enter 打开 · Esc 关闭</div>
+  </div>
 
   <script src="assets/sites.js"></script>
   <script src="assets/app.js"></script>
