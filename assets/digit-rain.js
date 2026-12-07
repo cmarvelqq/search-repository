@@ -17,8 +17,8 @@
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
-  // 数字 + 少量片假名，贴近 Matrix 观感
-  var CHARS = '0123456789アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789';
+  // 仅使用 0-9 阿拉伯数字，避免出现日文假名
+  var CHARS = '0123456789';
   var fontSize = 15;
   var drops = [];
   var w = 0, h = 0, cols = 0, dpr = 1;
