@@ -154,10 +154,23 @@ body.mask-on .mask { display: block; }
   padding: 52px 20px 42px;
   text-align: center;
   color: #eaf2ff;
+  background: linear-gradient(160deg, #060a18 0%, #0a1030 48%, #0d0a26 100%);
+}
+/* 极光流光背景（方案 A） */
+.hero-aurora {
+  position: absolute; inset: -40% -20%;
   background:
-    radial-gradient(1000px 400px at 50% -12%, rgba(56,189,248,.30), transparent 72%),
-    radial-gradient(620px 300px at 90% 6%, rgba(139,92,246,.14), transparent 72%),
-    linear-gradient(168deg, #05080f 0%, #0a1326 46%, #06101f 100%);
+    radial-gradient(ellipse 55% 42% at 18% 22%, rgba(34,211,238,.55), transparent 70%),
+    radial-gradient(ellipse 50% 38% at 82% 30%, rgba(139,92,246,.5), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 60% 92%, rgba(236,72,153,.3), transparent 72%),
+    radial-gradient(ellipse 48% 40% at 30% 88%, rgba(59,130,246,.4), transparent 72%);
+  filter: blur(28px);
+  animation: heroAurora 16s ease-in-out infinite alternate;
+}
+@keyframes heroAurora {
+  0%   { transform: translate3d(0,0,0) scale(1) rotate(0deg); }
+  50%  { transform: translate3d(2%,-3%,0) scale(1.1) rotate(4deg); }
+  100% { transform: translate3d(-3%,2%,0) scale(1.05) rotate(-3deg); }
 }
 .hero::after {
   content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
@@ -171,26 +184,32 @@ body.mask-on .mask { display: block; }
 .hero-fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
 
 .hero-grid {
-  position: absolute; left: -12%; right: -12%; top: -18%; bottom: -10%;
+  position: absolute; inset: 0;
   background-image:
-    linear-gradient(rgba(125,211,252,.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(125,211,252,.11) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px;
-  -webkit-mask-image: radial-gradient(72% 66% at 50% 34%, #000 26%, transparent 100%);
-  mask-image: radial-gradient(72% 66% at 50% 34%, #000 26%, transparent 100%);
-  transform: perspective(520px) rotateX(36deg) scale(1.12);
-  transform-origin: 50% 0;
-  animation: heroGrid 16s linear infinite;
-  opacity: .85;
+    linear-gradient(rgba(125,211,252,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,211,252,.10) 1px, transparent 1px);
+  background-size: 44px 44px, 44px 44px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000, transparent);
+  mask-image: radial-gradient(ellipse 70% 80% at 50% 40%, #000, transparent);
+  opacity: .55;
 }
-@keyframes heroGrid {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 0 48px, 48px 0; }
+/* 星点 */
+.hero-stars {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 78% 14%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 62% 72%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 32% 82%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.5px 1.5px at 45% 30%, rgba(255,255,255,.45), transparent);
+  animation: heroTwinkle 5s ease-in-out infinite alternate;
 }
+@keyframes heroTwinkle { from { opacity: .5; } to { opacity: 1; } }
 
 .hero-glow {
   position: absolute; border-radius: 50%;
-  filter: blur(72px); opacity: .5;
+  filter: blur(72px); opacity: .28;
   animation: heroFloat 14s ease-in-out infinite alternate;
 }
 .hero-glow.g1 { width: 420px; height: 420px; left: 2%; top: -200px; background: #1d9bf0; }
@@ -201,12 +220,7 @@ body.mask-on .mask { display: block; }
   to   { transform: translate3d(26px,18px,0) scale(1.12); }
 }
 
-.hero-scan {
-  position: absolute; left: 0; right: 0; top: 0; height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(56,189,248,.9), rgba(196,181,253,.8), transparent);
-  box-shadow: 0 0 20px rgba(56,189,248,.7);
-  animation: heroScan 8s cubic-bezier(.45,0,.55,1) infinite;
-}
+.hero-scan { display: none; }
 @keyframes heroScan {
   0%   { top: 0; opacity: 0; }
   12%  { opacity: .95; }
@@ -215,12 +229,7 @@ body.mask-on .mask { display: block; }
 }
 
 /* 顶部斜向光带 */
-.hero-beam {
-  position: absolute; top: -60%; left: 50%; width: 46%; height: 220%;
-  background: linear-gradient(100deg, transparent 38%, rgba(125,211,252,.10) 50%, transparent 62%);
-  transform: translateX(-50%) rotate(8deg);
-  filter: blur(2px);
-}
+.hero-beam { display: none; }
 
 /* --- 徽标行 --- */
 .hero-eyebrow {
@@ -235,7 +244,7 @@ body.mask-on .mask { display: block; }
 }
 .hero-dot {
   width: 6px; height: 6px; border-radius: 50%;
-  background: #34d399; box-shadow: 0 0 9px #34d399;
+  background: #67e8f9; box-shadow: 0 0 10px #67e8f9;
   animation: heroPulse 1.9s ease-in-out infinite;
 }
 @keyframes heroPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.75); } }
@@ -244,39 +253,35 @@ body.mask-on .mask { display: block; }
 .hero-logo {
   display: flex; align-items: center; justify-content: center; gap: 15px;
   margin: 0 0 14px;
-  font-size: 44px; font-weight: 900; letter-spacing: -.03em;
+  font-size: 46px; font-weight: 900; letter-spacing: -.035em;
   color: #fff;
-  text-shadow: 0 2px 18px rgba(3,12,26,.55);
+  text-shadow: 0 3px 24px rgba(3,12,26,.6);
 }
 .hero-logo-mark {
-  width: 60px; height: 60px; border-radius: 17px; flex: 0 0 auto;
+  width: 66px; height: 66px; border-radius: 19px; flex: 0 0 auto;
   display: grid; place-items: center;
-  font-size: 23px; font-weight: 900; color: #fff; letter-spacing: -.04em;
+  font-size: 25px; font-weight: 900; color: #fff; letter-spacing: -.04em;
   background: linear-gradient(140deg, #22d3ee 0%, #3b82f6 52%, #a855f7 100%);
+  border: 1px solid rgba(220,245,255,.55);
   box-shadow:
-    0 0 0 1px rgba(160,220,255,.6),
-    0 0 24px rgba(56,189,248,.65),
-    0 12px 34px rgba(56,189,248,.5),
-    inset 0 1px 0 rgba(255,255,255,.65);
+    0 0 0 6px rgba(34,211,238,.08),
+    0 0 34px rgba(56,189,248,.55),
+    0 16px 40px rgba(56,189,248,.35),
+    inset 0 1px 0 rgba(255,255,255,.7);
   text-shadow: 0 2px 8px rgba(3,12,26,.5);
   animation: markGlow 3.2s ease-in-out infinite;
 }
 @keyframes markGlow {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(160,220,255,.6), 0 0 22px rgba(56,189,248,.55), 0 12px 34px rgba(56,189,248,.45), inset 0 1px 0 rgba(255,255,255,.65); }
-  50%      { box-shadow: 0 0 0 1px rgba(190,235,255,.85), 0 0 34px rgba(96,165,250,.8), 0 12px 40px rgba(139,92,246,.6), inset 0 1px 0 rgba(255,255,255,.8); }
+  0%, 100% { box-shadow: 0 0 0 6px rgba(34,211,238,.08), 0 0 30px rgba(56,189,248,.5), 0 16px 40px rgba(56,189,248,.32), inset 0 1px 0 rgba(255,255,255,.7); }
+  50%      { box-shadow: 0 0 0 8px rgba(34,211,238,.13), 0 0 44px rgba(96,165,250,.7), 0 16px 46px rgba(139,92,246,.45), inset 0 1px 0 rgba(255,255,255,.85); }
 }
-.hero-name {
-  background: linear-gradient(94deg, #ffffff 0%, #dbeafe 55%, #ede9fe 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 20px rgba(191,219,254,.5));
-}
+.hero-name { color: #fff; }
 .hero-name em {
   font-style: normal;
-  background: linear-gradient(94deg, #67e8f9 0%, #60a5fa 46%, #c4b5fd 100%);
+  background: linear-gradient(96deg, #a5f3fc 0%, #7dd3fc 42%, #c4b5fd 100%);
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 22px rgba(96,165,250,.6));
+  filter: drop-shadow(0 0 22px rgba(125,211,252,.5));
 }
 .hero-sub {
   margin: 0 0 24px;
@@ -609,8 +614,8 @@ kbd {
   .top-menu { display: none; }
   .hero { padding: 34px 14px 30px; }
   .hero-eyebrow { font-size: 9.5px; letter-spacing: .1em; padding: 4px 10px; margin-bottom: 14px; }
-  .hero-logo { font-size: 29px; gap: 10px; flex-wrap: wrap; }
-  .hero-logo-mark { width: 44px; height: 44px; font-size: 17px; border-radius: 13px; }
+  .hero-logo { font-size: 31px; gap: 11px; flex-wrap: wrap; }
+  .hero-logo-mark { width: 50px; height: 50px; font-size: 19px; border-radius: 15px; }
   .hero-sub { font-size: 12.5px; margin-bottom: 20px; }
   .search-tabs { gap: 20px; }
   .search-tab { font-size: 14px; }
@@ -885,6 +890,6 @@ kbd {
 
 /* 尊重「减少动态效果」系统偏好 */
 @media (prefers-reduced-motion: reduce) {
-  .hero-logo-mark { animation: none !important; }
+  .hero-logo-mark, .hero-aurora, .hero-stars, .hero-glow { animation: none !important; }
 }
 
