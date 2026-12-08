@@ -506,8 +506,8 @@ kbd {
 .section-ico { font-size: 16px; }
 .section-title { font-size: 16px; font-weight: 600; }
 .section-count { color: var(--sub); font-size: 12px; margin-left: 2px; }
-.section-more { margin-left: auto; color: var(--accent); font-size: 12px; cursor: pointer; white-space: nowrap; background: none; border: 0; padding: 0; font-family: inherit; }
-.section-more:hover { text-decoration: underline; }
+.section-more { margin-left: auto; color: var(--accent); font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; background: none; border: 0; padding: 2px 6px; font-family: inherit; border-radius: 6px; transition: background .15s; }
+.section-more:hover { background: var(--accent-soft); }
 
 /* 子分类标签行：灰色胶囊，选中态红色高亮（仿原站） */
 .sub-tabs {
