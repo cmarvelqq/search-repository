@@ -50,7 +50,7 @@ window.GROUPS = [
   { name: "AI翻译工具", icon: "🌐", subs: [{name:"AI翻译助手",url:"#sec-10"}] },
   { name: "影音娱乐", icon: "🍿", subs: [{name:"在线影视",url:"#sec-11"}, {name:"免费音乐",url:"#sec-11"}, {name:"在线漫画",url:"#sec-11"}, {name:"小说合集",url:"#sec-11"}, {name:"游戏资源",url:"#sec-11"}, {name:"精美壁纸",url:"#sec-11"}] },
   { name: "影视分享", icon: "📺", subs: [{name:"网盘资源",url:"yingshi.html#ys-网盘资源"}, {name:"磁力搜索",url:"yingshi.html#ys-磁力搜索"}, {name:"影视剧集",url:"yingshi.html#ys-影视剧集"}, {name:"纪录片",url:"yingshi.html#ys-纪录片"}, {name:"影视工具",url:"yingshi.html#ys-影视工具"}] },
-  { name: "资源分享", icon: "📦", subs: [{name:"期刊杂志",url:"res.html#rs-期刊杂志"}] },
+  { name: "资源分享", icon: "📦", subs: [{name:"期刊杂志",url:"res.html#rs-期刊杂志"}, {name:"GitHub周榜",url:"gh.html"}] },
   { name: "实用工具", icon: "🛠️", subs: [{name:"多功能工具",url:"#sec-14"}, {name:"LOGO制作",url:"#sec-14"}, {name:"视频下载",url:"#sec-14"}, {name:"二维码工具",url:"#sec-14"}, {name:"无限邮箱",url:"#sec-14"}, {name:"找台词",url:"#sec-14"}, {name:"微信话树",url:"#sec-14"}, {name:"其他工具",url:"#sec-14"}] },
   { name: "工作办公", icon: "💼", subs: [{name:"全部",url:"#sec-15"}] },
   { name: "学习教育", icon: "📚", subs: [{name:"全部",url:"#sec-16"}] },
@@ -2359,4 +2359,5 @@ window.SITES = [
   { id: "nav_ys_doc", name: "影视分享 · 纪录片", grp: "影视分享", icon: "🎥", desc: "纪录片资源合集", views: 0, favicon: "", href: "yingshi.html#ys-纪录片", sub: "纪录片" },
   { id: "nav_ys_tool", name: "影视分享 · 影视工具", grp: "影视分享", icon: "🛠️", desc: "播放器、下载器等影视工具", views: 0, favicon: "", href: "yingshi.html#ys-影视工具", sub: "影视工具" },
   { id: "nav_rs_mag", name: "资源分享 · 期刊杂志", grp: "资源分享", icon: "📚", desc: "Vogue、Lingerie Plus 等期刊杂志合集", views: 0, favicon: "", href: "res.html#rs-期刊杂志", sub: "期刊杂志" },
+  { id: "nav_rs_gh", name: "GitHub 周榜速递", grp: "资源分享", icon: "⭐", desc: "每周五更新：GitHub 热度上升最快的开源项目与深度解读", views: 0, favicon: "", href: "gh.html", sub: "GitHub周榜" },
 ];

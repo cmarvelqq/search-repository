@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub 周榜 - YuuToo资源导航站</title>
+  <meta name="description" content="GitHub 周榜速递：每周精选开源项目，深度解读技术原理与适用人群。">
+  <meta name="keywords" content="GitHub,开源项目,周榜,AI编程,Agent,开发工具">
+  <meta name="theme-color" content="#16181d">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .gh-main { max-width: 980px; margin: 0 auto; padding: 24px 20px 60px; position: relative; z-index: 1; }
+    .gh-card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 28px 30px 34px; }
+    .gh-h1 { font-size: 26px; margin: 0 0 10px; color: var(--ink); }
+    .gh-lead { color: var(--sub); line-height: 1.8; margin: 0 0 8px; }
+    .gh-issue { border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; background: var(--surface); transition: box-shadow .15s, border-color .15s; }
+    .gh-issue:hover { box-shadow: var(--shadow-hover); border-color: var(--accent); }
+    .gh-issue-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .gh-issue-no { font-size: 13px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 10px; border-radius: 6px; }
+    .gh-issue-title { font-size: 19px; font-weight: 700; color: var(--ink); margin: 0; flex: 1; min-width: 200px; }
+    .gh-issue-date { font-size: 13px; color: var(--sub); }
+    .gh-kw { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+    .gh-kw span { font-size: 12px; color: var(--sub); background: var(--chip); padding: 3px 10px; border-radius: 20px; }
+    .gh-issue-desc { font-size: 14px; line-height: 1.85; color: var(--ink); opacity: .88; margin: 0 0 14px; }
+    .gh-top { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .gh-top-item { display: flex; gap: 9px; align-items: flex-start; padding: 10px 12px; background: var(--chip); border-radius: 9px; font-size: 13px; line-height: 1.6; color: var(--ink); }
+    .gh-top-no { flex-shrink: 0; width: 19px; height: 19px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+    .gh-top-repo { font-weight: 600; color: var(--ink); display: block; }
+    .gh-top-repo:hover { color: var(--accent); }
+    .gh-issue-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; }
+    .gh-btn { display: inline-block; padding: 7px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; font-size: 13px; transition: opacity .15s; }
+    .gh-btn:hover { opacity: .88; }
+    .gh-stats { color: var(--sub); }
+    .gh-empty { padding: 24px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--sub); text-align: center; font-size: 14px; }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="canonical" href="https://yuutoo.cc/gh">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="YuuToo资源导航站">
+  <meta property="og:title" content="GitHub 周榜 - YuuToo资源导航站">
+  <meta property="og:description" content="GitHub 周榜速递：每周精选开源项目，深度解读技术原理与适用人群。">
+  <meta property="og:url" content="https://yuutoo.cc/gh">
+  <meta name="twitter:card" content="summary">
+</head>
+<body class="coop-page">
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a class="top-logo" href="index.html" title="返回首页">
+        <span class="top-logo-mark">YT</span>
+        <span>YuuToo资源导航站</span>
+      </a>
+      <nav class="top-menu" aria-label="顶部导航">
+        <a href="index.html" class="top-link">首页</a>
+        <a href="index.html#sec-1" class="top-link">AI工具</a>
+        <a href="yingshi.html" class="top-link">影视分享</a>
+        <a href="res.html" class="top-link">资源分享</a>
+        <a href="gh.html" class="top-link active">GitHub周榜</a>
+        <a href="coop.html" class="top-link">商务合作</a>
+      </nav>
+      <div class="top-actions">
+        <button id="themeBtn" class="top-icon" type="button" title="切换浅色模式" aria-label="切换浅色模式">☀️</button>
+        <span class="top-user" title="用户">👤</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="gh-main">
+    <article class="gh-card">
+      <h1 class="gh-h1">⭐ GitHub 周榜</h1>
+      <p class="gh-lead">每周五早上 7 点更新，精选当周 GitHub 热度上升最快的开源项目，深度解读技术原理、解决的痛点与适合人群。</p>
+      <div id="ghList"></div>
+    </article>
+
+    <footer class="coop-footer">
+      <a href="index.html">← 返回首页</a><span>·</span><a href="res.html">资源分享</a><span>·</span><a href="#topbar">回到顶部</a>
+      <p>YuuToo资源导航站 · GitHub 周榜</p>
+    </footer>
+  </main>
+
+  <script src="assets/gh.js"></script>
+  <script>
+    (function () {
+      var DATA = window.GH_DATA || [];
+      function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+      document.getElementById('ghList').innerHTML = DATA.length ? DATA.map(function (iss) {
+        var kws = (iss.keywords || '').split(/[,，]/).filter(Boolean).map(function (k) {
+          return '<span>' + esc(k.trim()) + '</span>';
+        }).join('');
+
+        var top = (iss.projects || []).slice(0, 5).map(function (p) {
+          return '<div class="gh-top-item">' +
+                   '<span class="gh-top-no">' + p.rank + '</span>' +
+                   '<span><a class="gh-top-repo" href="https://github.com/' + esc(p.repo) + '" target="_blank" rel="noopener">' + esc(p.repo) + '</a>' +
+                   esc(p.brief || '') + '</span>' +
+                 '</div>';
+        }).join('');
+
+        var totalWeek = (iss.projects || []).reduce(function (a, p) { return a + (p.week || 0); }, 0);
+
+        return '<section class="gh-issue" id="gh-' + esc(iss.date) + '">' +
+                 '<div class="gh-issue-head">' +
+                   '<span class="gh-issue-no">' + esc(iss.no || '') + '</span>' +
+                   '<h2 class="gh-issue-title">' + esc('GitHub 周榜速递（' + (iss.date || '') + '）') + '</h2>' +
+                   '<span class="gh-issue-date">' + esc(iss.date || '') + '</span>' +
+                 '</div>' +
+                 (kws ? '<div class="gh-kw">' + kws + '</div>' : '') +
+                 '<p class="gh-issue-desc">' + esc(iss.lead || '') + '</p>' +
+                 '<div class="gh-top">' + top + '</div>' +
+                 '<div class="gh-issue-foot">' +
+                   '<a class="gh-btn" href="gh-detail.html?id=' + encodeURIComponent(iss.date) + '">查看完整解读 →</a>' +
+                   '<span class="gh-stats">共 ' + (iss.projects || []).length + ' 个项目 · 本周合计新增 ' + totalWeek.toLocaleString('en-US') + ' Star</span>' +
+                 '</div>' +
+               '</section>';
+      }).join('') : '<div class="gh-empty">暂无榜单内容</div>';
+
+      var root = document.documentElement, btn = document.getElementById('themeBtn');
+      var meta = document.querySelector('meta[name="theme-color"]'), t = 'dark';
+      try { t = localStorage.getItem('nav.theme') || 'dark'; } catch (e) {}
+      function apply(v) { root.setAttribute('data-theme', v); if (btn) btn.textContent = v === 'dark' ? '☀️' : '🌙'; if (meta) meta.setAttribute('content', v === 'dark' ? '#16181d' : '#ffffff'); }
+      apply(t);
+      if (btn) btn.addEventListener('click', function () { t = t === 'dark' ? 'light' : 'dark'; try { localStorage.setItem('nav.theme', t); } catch (e) {} apply(t); });
+    })();
+  </script>
+  <script src="assets/digit-rain.js"></script>
+</body>
+</html>

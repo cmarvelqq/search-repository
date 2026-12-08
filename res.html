@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#16181d">
   <link rel="stylesheet" href="assets/style.css">
   <style>
-    .rs-main { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; }
+    .rs-main { max-width: 960px; margin: 0 auto; padding: 24px 20px 60px; position: relative; z-index: 1; }
     .rs-card { background: var(--surface); border-radius: 14px; box-shadow: var(--shadow); padding: 28px 30px 34px; }
     .rs-h1 { font-size: 26px; margin: 0 0 10px; color: var(--ink); }
     .rs-lead { color: var(--sub); line-height: 1.8; margin: 0 0 8px; }
@@ -37,6 +37,16 @@
     .rs-jrnl:hover .rs-jrnl-name { color: var(--accent); }
     .rs-jrnl-meta { margin-top: 6px; font-size: 12px; color: var(--sub); }
     .rs-empty { padding: 20px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--sub); text-align: center; font-size: 14px; }
+    /* GitHub 周榜入口 */
+    .rs-gh-entry { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--surface); transition: box-shadow .15s, transform .15s, border-color .15s; }
+    .rs-gh-entry:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--accent); }
+    .rs-gh-entry-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .rs-gh-entry-icon { font-size: 22px; }
+    .rs-gh-entry-name { font-size: 17px; font-weight: 600; }
+    .rs-gh-entry:hover .rs-gh-entry-name { color: var(--accent); }
+    .rs-gh-entry-badge { font-size: 11.5px; color: var(--accent); background: var(--accent-soft); padding: 2px 9px; border-radius: 20px; }
+    .rs-gh-entry-desc { font-size: 13px; color: var(--sub); line-height: 1.75; margin: 0 0 10px; }
+    .rs-gh-entry-link { font-size: 13px; color: var(--accent); font-weight: 600; }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="canonical" href="https://yuutoo.cc/res">
@@ -59,6 +69,7 @@
         <a href="index.html#sec-1" class="top-link">AI工具</a>
         <a href="yingshi.html" class="top-link">影视分享</a>
         <a href="res.html" class="top-link active">资源分享</a>
+        <a href="gh.html" class="top-link">GitHub周榜</a>
         <a href="coop.html" class="top-link">商务合作</a>
       </nav>
       <div class="top-actions">
@@ -73,6 +84,19 @@
       <h1 class="rs-h1">📦 资源分享</h1>
       <p class="rs-lead">各类资源按小类、期刊名整理。点击期刊卡片查看详细内容与下载链接，内容持续完善中。</p>
       <div id="rsCats"></div>
+
+      <section class="rs-cat" id="rs-GitHub周榜">
+        <h2>GitHub 周榜</h2>
+        <a class="rs-gh-entry" href="gh.html">
+          <div class="rs-gh-entry-top">
+            <span class="rs-gh-entry-icon">⭐</span>
+            <span class="rs-gh-entry-name">GitHub 周榜速递</span>
+            <span class="rs-gh-entry-badge">每周五 7 点更新</span>
+          </div>
+          <p class="rs-gh-entry-desc">每周精选当周 GitHub 热度上升最快的开源项目，逐个拆解技术原理、解决的痛点与适合人群，附完整数据一览表。</p>
+          <span class="rs-gh-entry-link">查看全部期次 →</span>
+        </a>
+      </section>
     </article>
 
     <footer class="coop-footer">

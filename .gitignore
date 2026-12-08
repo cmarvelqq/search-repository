@@ -12,3 +12,7 @@ _backup_*
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# 周榜抓取工具与中间数据（本地运行，不上线）
+_tools/
+_data/
