@@ -19,12 +19,21 @@
     .ys-sec { margin: 30px 0 34px; scroll-margin-top: 70px; }
     .ys-sec h2 { font-size: 19px; margin: 0 0 14px; padding-left: 12px; border-left: 4px solid var(--accent); color: var(--ink); }
     .ys-list { display: flex; flex-direction: column; }
-    .ys-item { display: block; padding: 15px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+    .ys-item { display: flex; gap: 16px; align-items: flex-start; padding: 15px 4px; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+    .ys-thumb { width: 92px; height: 128px; flex: 0 0 auto; border-radius: 9px; object-fit: cover; object-position: center top; background: rgba(125,211,252,.10); border: 1px solid var(--line); }
+    .ys-thumb-empty { display: grid; place-items: center; font-size: 11px; color: var(--sub); }
+    .ys-item-body { flex: 1; min-width: 0; }
     .ys-item:hover .ys-item-title { color: var(--accent); }
     .ys-item-title { font-size: 16px; font-weight: 600; line-height: 1.5; transition: color .15s; }
     .ys-item-meta { margin-top: 6px; font-size: 12px; color: var(--sub); }
     .ys-item-intro { margin-top: 6px; font-size: 13px; color: var(--sub); line-height: 1.6; }
     .ys-empty { padding: 20px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--sub); text-align: center; font-size: 14px; }
+    @media (max-width: 640px) {
+      .ys-card { padding: 20px 16px 24px; }
+      .ys-item { gap: 12px; }
+      .ys-thumb { width: 72px; height: 100px; border-radius: 8px; }
+      .ys-item-title { font-size: 15px; }
+    }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="canonical" href="https://yuutoo.cc/yingshi">
@@ -92,10 +101,16 @@
         var list = DATA.filter(function (r) { return r.cat === cat; });
         var body = list.length
           ? list.map(function (r) {
+              var shotCnt = (r.images && r.images.length) ? r.images.length : 0;
               return '<a class="ys-item" href="ys-detail.html?id=' + encodeURIComponent(r.id) + '">' +
-                       '<div class="ys-item-title">' + esc(r.title) + '</div>' +
-                       '<div class="ys-item-meta">日期：' + esc(r.date) + '</div>' +
-                       (r.intro ? '<div class="ys-item-intro">' + esc(r.intro) + '</div>' : '') +
+                       (r.poster
+                         ? '<img class="ys-thumb" src="' + esc(r.poster) + '" alt="' + esc(r.title) + '" loading="lazy">'
+                         : '<span class="ys-thumb ys-thumb-empty">暂无主图</span>') +
+                       '<div class="ys-item-body">' +
+                         '<div class="ys-item-title">' + esc(r.title) + '</div>' +
+                         '<div class="ys-item-meta">日期：' + esc(r.date) + (shotCnt ? ' · 附剧照 ' + shotCnt + ' 张' : '') + '</div>' +
+                         (r.intro ? '<div class="ys-item-intro">' + esc(r.intro) + '</div>' : '') +
+                       '</div>' +
                      '</a>';
             }).join('')
           : '<div class="ys-empty">暂无内容，等待整理补充</div>';
