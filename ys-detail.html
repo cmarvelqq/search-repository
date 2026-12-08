@@ -31,6 +31,17 @@
     .ys-back { display: inline-block; margin-top: 24px; color: var(--accent); text-decoration: none; }
     .ys-back:hover { text-decoration: underline; }
     .ys-notfound { text-align: center; padding: 60px 20px; color: var(--sub); }
+    /* 主图与附图 */
+    .ys-poster-wrap { text-align: center; margin: 20px 0 6px; }
+    .ys-poster { display: inline-block; max-width: 420px; width: 100%; border-radius: 12px; box-shadow: var(--shadow); cursor: zoom-in; }
+    .ys-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 14px 0 26px; }
+    .ys-gallery img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; cursor: zoom-in; transition: transform .15s; background: var(--chip); }
+    .ys-gallery img:hover { transform: translateY(-2px); }
+    .ys-img-label { font-size: 13px; color: var(--sub); margin: 22px 0 10px; padding-left: 12px; border-left: 4px solid var(--accent); }
+    /* 看图灯箱 */
+    .ys-lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; z-index: 9999; cursor: zoom-out; }
+    .ys-lightbox.open { display: flex; }
+    .ys-lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 8px; }
   </style>
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
   <link rel="canonical" href="https://yuutoo.cc/yingshi">
@@ -97,16 +108,40 @@
                '</div>';
       }).join('');
 
+      // 主图 + 附图（版式：图在上，介绍文字在下，链接最后）
+      var posterHtml = r.poster ? '<div class="ys-poster-wrap"><img class="ys-poster" src="' + esc(r.poster) + '" alt="主图"></div>' : '';
+      var galleryHtml = (r.images && r.images.length)
+        ? '<div class="ys-img-label">附图 / 剧照</div><div class="ys-gallery">' +
+            r.images.map(function (src) { return '<img src="' + esc(src) + '" alt="附图" loading="lazy">'; }).join('') +
+          '</div>'
+        : '';
+
       card.innerHTML =
         '<div class="crumb"><a href="yingshi.html">影视分享</a> / <a href="yingshi.html#ys-' + encodeURIComponent(r.cat) + '">' + esc(r.cat) + '</a> / 详情</div>' +
         '<h1 class="ys-h1">' + esc(r.title) + '</h1>' +
         '<div class="ys-meta">Date：' + esc(r.date) + '　分类：' + esc(r.cat) + '</div>' +
         '<div class="ys-intro">' + esc(r.intro || '') + '</div>' +
         (specs ? '<div class="ys-specs">' + specs + '</div>' : '') +
+        posterHtml +
+        galleryHtml +
+        '<h2 class="ys-pans-title" style="margin-top:0;">剧情介绍</h2>' +
         '<div class="ys-desc">' + esc(r.desc || '') + '</div>' +
         '<h2 class="ys-pans-title">网盘链接</h2>' +
-        (pans || '<div class="ys-empty">暂无网盘链接</div>') +
+        (pans || '<div class="ys-empty">链接待补，敬请期待</div>') +
         '<a class="ys-back" href="yingshi.html">← 返回影视分享</a>';
+
+      // 看图灯箱：点击主图/附图放大
+      var lb = document.createElement('div');
+      lb.className = 'ys-lightbox';
+      lb.innerHTML = '<img src="" alt="预览">';
+      document.body.appendChild(lb);
+      card.addEventListener('click', function (e) {
+        var img = e.target.closest('.ys-poster, .ys-gallery img');
+        if (!img) return;
+        lb.querySelector('img').src = img.src;
+        lb.classList.add('open');
+      });
+      lb.addEventListener('click', function () { lb.classList.remove('open'); });
 
       // 复制链接
       card.addEventListener('click', function (e) {
