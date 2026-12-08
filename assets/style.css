@@ -231,7 +231,7 @@ body.mask-on .mask { display: block; }
 /* --- 徽标行 --- */
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
-  margin: 0 0 16px; padding: 5px 14px;
+  margin: 0 0 22px; padding: 5px 14px;
   border: 1px solid rgba(125,211,252,.26);
   border-radius: 999px;
   background: rgba(56,189,248,.09);
@@ -249,7 +249,7 @@ body.mask-on .mask { display: block; }
 /* --- 主标题 --- */
 .hero-logo {
   display: flex; align-items: center; justify-content: center; gap: 15px;
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   font-size: 46px; font-weight: 900; letter-spacing: -.035em;
   color: #fff;
   text-shadow: 0 3px 24px rgba(3,12,26,.6);

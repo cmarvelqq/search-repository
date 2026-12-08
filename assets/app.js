@@ -10,7 +10,7 @@
 (function () {
   'use strict';
 
-  var KEY = { theme: 'nav.theme', views: 'nav.views', hot: 'nav.hot' };
+  var KEY = { theme: 'nav.theme', views: 'nav.views', hot: 'nav.hot2' };
   var GROUPS = window.GROUPS || [];
   var SITES = window.SITES || [];
   var SEARCH_GROUPS = window.SEARCH_GROUPS || [];
@@ -617,7 +617,7 @@
 
   /* ---------- 初始化 ---------- */
   applyTheme(state.theme);
-  setHot(load(KEY.hot, '1') !== '0');
+  setHot(load(KEY.hot, '0') !== '0');
   renderSideNav();
   renderSearchTabs();
   renderEngines();
