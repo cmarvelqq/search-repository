@@ -35,7 +35,9 @@ window.YS_RESOURCES = [
       "assets/images/ys/double-lover/2.jpg",
       "assets/images/ys/double-lover/3.jpg",
       "assets/images/ys/double-lover/4.jpg",
-      "assets/images/ys/double-lover/5.jpg"
+      "assets/images/ys/double-lover/5.jpg",
+      "assets/images/ys/double-lover/6.jpg",
+      "assets/images/ys/double-lover/7.jpg"
     ],
     pans: []
   },
