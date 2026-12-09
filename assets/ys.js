@@ -40,7 +40,9 @@ window.YS_RESOURCES = [
       "assets/images/ys/double-lover/6.jpg",
       "assets/images/ys/double-lover/7.jpg"
     ],
-    pans: []
+    pans: [
+      { name: "夸克网盘", url: "https://pan.quark.cn/s/41bb901abe36", code: "" }
+    ]
   },
   // ---------- 卡西莫多：巴黎灵魂 (2026) ----------
   {
@@ -61,7 +63,9 @@ window.YS_RESOURCES = [
       "assets/images/ys/quasimodo/7.jpg",
       "assets/images/ys/quasimodo/8.jpg"
     ],
-    pans: []
+    pans: [
+      { name: "夸克网盘", url: "https://pan.quark.cn/s/3e4937d672f7", code: "" }
+    ]
   }
 ];
 
