@@ -69,4 +69,4 @@ window.YS_RESOURCES = [
   }
 ];
 
-window.YS_CATS = ["磁力搜索", "影视剧集", "纪录片"];
+window.YS_CATS = ["影视剧集", "磁力搜索", "纪录片"];
