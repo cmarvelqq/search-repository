@@ -14,7 +14,8 @@
  *     ├─ Lingerie Plus → 条目 lingerie-plus
  *     ├─ Vogue         → 条目 vogue
  *     └─ FHM
- *          └─ FHM Sweden → 2026年11月号 fhm-sweden-2611 / 2026年12月号 fhm-sweden-2612
+ *          ├─ FHM Sweden      → 2026年11月号 fhm-sweden-2611 / 2026年12月号 fhm-sweden-2612
+ *          └─ FHM New Zealand → 2026年12月号 fhm-newzealand-2612
  *   书籍分享
  *     └─ 条目 luodalun-tcm-family-health
  *   GitHub 周榜为 res.html 中的静态入口，与上面两类并列展示。
@@ -128,6 +129,26 @@ window.RS_DATA = [
                 adult: true,
                 pans: [
                   { name: "夸克网盘（整刊 zip · FHM_Sweden_-_December_2026.zip）", url: "https://pan.quark.cn/s/5cc3ac11ffb8", code: "" }
+                ]
+              }
+            ]
+          },
+          {
+            name: "FHM New Zealand",
+            children: [
+              {
+                id: "fhm-newzealand-2612",
+                name: "FHM New Zealand 2026年12月号",
+                short: "2026年12月号",
+                date: "2026-12-01",
+                desc: "《FHM New Zealand》新西兰版男士生活杂志 2026 年 12 月号（DECEMBER 2026），跨页高清图 1 张（P82–83）。\n\n左页人物专访「Niquita」：黑色蕾丝内衣与漆皮长靴两组造型，配「STATUS UPDATE」档案——Niquita Sparks，26 岁，澳大利亚墨尔本，标签「Feminine · features · intuitive · realistic · mischievous」，以及关于感情观、最欣赏异性的什么、自己的人生哲学等问答。\n\n右页「WANT TO JOIN FHM ESCAPES?」FHM Escapes 主题群像：多位模特红、紫、黑三色内衣造型，背景为书房与画框楼梯，附报名方式（fhmescapes.com / Instagram @fhm_au）。\n\n图片为杂志跨页电子版，含内衣写真与成人向内容，未满 18 岁请勿浏览。网盘内为 12 月号整刊 zip（FHM_New_Zealand_-_December_2026.zip）。",
+                specs: ["男士杂志", "2026年12月号", "1 张图片", "高清跨页"],
+                images: [
+                  "assets/images/fhm/FHM-NEWZEALAND-2612-1.jpg"
+                ],
+                adult: true,
+                pans: [
+                  { name: "夸克网盘（整刊 zip · FHM_New_Zealand_-_December_2026.zip）", url: "https://pan.quark.cn/s/76b40c7556b8", code: "" }
                 ]
               }
             ]
