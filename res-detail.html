@@ -83,8 +83,8 @@
       var DATA = window.RS_DATA || [];
       function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
       var id = new URLSearchParams(location.search).get('id');
-      // 旧链接兼容：曾短暂用过的按期拆条 id 落到整刊条目
-      var ALIAS = { 'fhm-sweden-2611': 'fhm-sweden', 'fhm-sweden-2612': 'fhm-sweden' };
+      // 旧链接兼容：整刊期用过的 id 落到对应期
+      var ALIAS = { 'fhm-sweden': 'fhm-sweden-2611' };
       if (ALIAS[id]) id = ALIAS[id];
       var found = null, catName = '';
       DATA.forEach(function (cat) {

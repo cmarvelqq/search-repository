@@ -61,23 +61,36 @@ window.RS_DATA = [
         ]
       },
 
-      // ---------- FHM Sweden：先合并为一条整刊（2026-12-15 加入；期数多了再按期拆成 fhm-sweden-YYMM） ----------
+      // ---------- FHM Sweden：按期拆条（2026-12-15 按 H 盘 yuutoo 网站/FHM/Sweden 素材新增，每期一个对象） ----------
+      // id 规则：fhm-sweden-YYMM；图片 assets/images/fhm/FHM-SWEDEN-YYMM-N.jpg；以后加期按同样格式续
       {
-        id: "fhm-sweden",
-        name: "FHM Sweden",
-        date: "2026-12-15",
-        desc: "《FHM Sweden》瑞典版男士生活杂志，本期合集收录 2026 年 11 月号与 12 月号两个整刊，跨页高清图共 4 张。\n\n11 月号（NOVEMBER 2026）：酒红色运动内衣家居造型（大理石台面与单人沙发）；另收录模特 Hannah Nicole 的佛罗里达 Sunny Isles 海滨度假大片，米色钩针露肩上衣造型，摄影 Chris Rankin，制作 Karl Notagree，执行制片 Paul Heyman。\n\n12 月号（DECEMBER 2026）：封面人物 Vinnie Ferrari，封面专题「FUTURE OF FAME：AI Influencers Are Coming for 2027」「ASK VINNIE：真问题·直球回答·零糖衣」「BEST OF GAMING：终极选购指南」；内页为红裙时装大片与蕾丝内衣专题（黑色与白色两套造型）。\n\n图片为杂志跨页电子版，含内衣写真与成人向内容，未满 18 岁请勿浏览。网盘内分 11 月号、12 月号两个 zip 整刊。",
-        specs: ["男士杂志", "4 张图片", "2026年11·12月号", "高清跨页"],
+        id: "fhm-sweden-2611",
+        name: "FHM Sweden 2026年11月号",
+        date: "2026-11-01",
+        desc: "《FHM Sweden》瑞典版男士生活杂志 2026 年 11 月号（NOVEMBER 2026），跨页高清图 2 张。\n\n酒红色运动内衣家居造型：大理石台面与单人沙发两组，暖调室内光线下的日常感写真；另收录模特 Hannah Nicole 的佛罗里达 Sunny Isles 海滨度假大片，米色钩针露肩上衣造型，摄影 Chris Rankin，制作 Karl Notagree，执行制片 Paul Heyman。\n\n图片为杂志跨页电子版，含内衣写真与成人向内容，未满 18 岁请勿浏览。网盘内为 11 月号整刊 zip（FHM_Sweden_-_November_2026.zip）。",
+        specs: ["男士杂志", "2026年11月号", "2 张图片", "高清跨页"],
         images: [
           "assets/images/fhm/FHM-SWEDEN-2611-1.jpg",
-          "assets/images/fhm/FHM-SWEDEN-2611-2.jpg",
+          "assets/images/fhm/FHM-SWEDEN-2611-2.jpg"
+        ],
+        adult: true,
+        pans: [
+          { name: "夸克网盘（整刊 zip · FHM_Sweden_-_November_2026.zip）", url: "https://pan.quark.cn/s/1462b5b5d7e7", code: "" }
+        ]
+      },
+      {
+        id: "fhm-sweden-2612",
+        name: "FHM Sweden 2026年12月号",
+        date: "2026-12-01",
+        desc: "《FHM Sweden》瑞典版男士生活杂志 2026 年 12 月号（DECEMBER 2026），跨页高清图 2 张。\n\n封面人物 Vinnie Ferrari，封面专题「FUTURE OF FAME：AI Influencers Are Coming for 2027」「ASK VINNIE：真问题·直球回答·零糖衣」「BEST OF GAMING：终极选购指南」；内页为红裙时装大片与蕾丝内衣专题（黑色与白色两套造型）。\n\n图片为杂志跨页电子版，含内衣写真与成人向内容，未满 18 岁请勿浏览。网盘内为 12 月号整刊 zip（FHM_Sweden_-_December_2026.zip）。",
+        specs: ["男士杂志", "2026年12月号", "2 张图片", "高清跨页"],
+        images: [
           "assets/images/fhm/FHM-SWEDEN-2612-1.jpg",
           "assets/images/fhm/FHM-SWEDEN-2612-2.jpg"
         ],
         adult: true,
         pans: [
-          { name: "夸克网盘（2026年11月号 · FHM_Sweden_-_November_2026.zip）", url: "https://pan.quark.cn/s/1462b5b5d7e7", code: "" },
-          { name: "夸克网盘（2026年12月号 · FHM_Sweden_-_December_2026.zip）", url: "https://pan.quark.cn/s/5cc3ac11ffb8", code: "" }
+          { name: "夸克网盘（整刊 zip · FHM_Sweden_-_December_2026.zip）", url: "https://pan.quark.cn/s/5cc3ac11ffb8", code: "" }
         ]
       }
     ]
