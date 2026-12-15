@@ -86,10 +86,17 @@
       // 旧链接兼容：整刊期用过的 id 落到对应期
       var ALIAS = { 'fhm-sweden': 'fhm-sweden-2611' };
       if (ALIAS[id]) id = ALIAS[id];
-      var found = null, catName = '';
-      DATA.forEach(function (cat) {
-        (cat.jrnls || []).forEach(function (j) { if (j.id === id) { found = j; catName = cat.name; } });
-      });
+      // RS_DATA 是树形结构：带 id 的是条目，不带 id 的是分组；递归查找并记录所在路径
+      var found = null, trail = [];
+      function walk(node, path) {
+        if (!node) return;
+        if (node.id) { if (node.id === id && !found) { found = node; trail = path; } return; }
+        (node.children || []).forEach(function (c) {
+          walk(c, node.name ? path.concat([node.name]) : path);
+        });
+      }
+      DATA.forEach(function (top) { walk(top, []); });
+      var catName = trail[0] || '';
       var card = document.getElementById('detailCard');
 
       if (!found) {
@@ -112,10 +119,12 @@
                  '</div>';
         }).join('');
 
+        var crumb = '<a href="res.html">资源分享</a> / <a href="res.html#rs-' + encodeURIComponent(catName) + '">' + esc(catName) + '</a>' +
+                    trail.slice(1).map(function (n) { return ' / ' + esc(n); }).join('');
         card.innerHTML =
-          '<div class="crumb"><a href="res.html">资源分享</a> / <a href="res.html#rs-' + encodeURIComponent(catName) + '">' + esc(catName) + '</a> / ' + esc(found.name) + '</div>' +
+          '<div class="crumb">' + crumb + '</div>' +
           '<h1 class="rs-h1">' + esc(found.name) + '</h1>' +
-          '<div class="rs-meta">Date：' + esc(found.date) + '　分类：' + esc(catName) + '</div>' +
+          '<div class="rs-meta">Date：' + esc(found.date) + '　分类：' + esc(trail.join(' / ')) + '</div>' +
           '<div class="rs-desc">' + esc(found.desc || '') + '</div>' +
           (specs ? '<div class="rs-specs">' + specs + '</div>' : '') +
           gallery +

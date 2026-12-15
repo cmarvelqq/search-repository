@@ -37,6 +37,18 @@
     .rs-jrnl:hover .rs-jrnl-name { color: var(--accent); }
     .rs-jrnl-meta { margin-top: 6px; font-size: 12px; color: var(--sub); }
     .rs-empty { padding: 20px; border: 1.5px dashed var(--line); border-radius: 12px; color: var(--sub); text-align: center; font-size: 14px; }
+    /* 树形分组标题：刊名（h3）/ 子刊·地区（h4） */
+    .rs-grp-d0 > .rs-grp-h { display: flex; align-items: baseline; gap: 8px; font-size: 16px; margin: 22px 0 12px; padding-left: 10px; border-left: 3px solid var(--accent); color: var(--ink); line-height: 1.35; }
+    .rs-grp-d1 { margin: 0 0 2px 7px; padding-left: 13px; border-left: 1px dashed var(--line); }
+    .rs-grp-d1 > .rs-grp-sub-h { display: flex; align-items: baseline; gap: 8px; font-size: 14px; margin: 4px 0 12px; color: var(--ink); line-height: 1.4; }
+    .rs-grp-d1 > .rs-grp-sub-h::before { content: "└"; color: var(--sub); font-weight: 400; }
+    .rs-grp-d2, .rs-grp-d3 { margin: 0 0 2px 10px; padding-left: 12px; border-left: 1px dashed var(--line); }
+    .rs-grp-d2 > .rs-grp-sub-h, .rs-grp-d3 > .rs-grp-sub-h { display: flex; align-items: baseline; gap: 8px; font-size: 13.5px; margin: 4px 0 10px; color: var(--sub); }
+    .rs-grp-cnt { font-size: 12px; font-weight: 500; color: var(--sub); background: var(--chip); padding: 1px 8px; border-radius: 10px; white-space: nowrap; }
+    @media (max-width: 640px) {
+      .rs-card { padding: 22px 16px 28px; }
+      .rs-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    }
     /* GitHub 周榜入口 */
     .rs-gh-entry { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; background: var(--surface); transition: box-shadow .15s, transform .15s, border-color .15s; }
     .rs-gh-entry:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); border-color: var(--accent); }
@@ -111,26 +123,55 @@
       var DATA = window.RS_DATA || [];
       function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
+      // RS_DATA 是树形结构：带 id 的节点 = 条目（卡片）；不带 id 的 = 分组（刊名 / 子刊·地区…），层级不限
+      function isIssue(n) { return !!(n && n.id); }
+      function countIssues(n) {
+        if (isIssue(n)) return 1;
+        return (n.children || []).reduce(function (s, c) { return s + countIssues(c); }, 0);
+      }
+      function cardHtml(j) {
+        var cover = (j.images && j.images.length)
+          ? '<div class="rs-cover-wrap">' +
+              '<img class="rs-cover' + (j.adult ? ' rs-cover-blur' : '') + '" src="' + esc(j.images[0]) + '" alt="' + esc(j.name) + '" loading="lazy">' +
+              (j.adult ? '<span class="rs-adult-mask">🔞 点击查看</span>' : '') +
+            '</div>'
+          : '<div class="rs-cover-ph">暂无图片</div>';
+        var cnt = (j.images || []).length ? ' · ' + j.images.length + ' 张图片' : '';
+        return '<a class="rs-jrnl" href="res-detail.html?id=' + encodeURIComponent(j.id) + '">' +
+                 cover +
+                 '<div class="rs-jrnl-body">' +
+                   '<div class="rs-jrnl-name">' + esc(j.short || j.name) + '</div>' +
+                   '<div class="rs-jrnl-meta">' + esc(j.date) + cnt + '</div>' +
+                 '</div>' +
+               '</a>';
+      }
+      // 递归渲染一个节点下的内容；depth：0 = 大类下的第一级分组（刊名），1+ = 更深的分组（子刊/地区）
+      function bodyHtml(node, depth, unit) {
+        var issues = [], groups = [];
+        (node.children || []).forEach(function (c) { (isIssue(c) ? issues : groups).push(c); });
+        var html = '';
+        if (issues.length) {
+          html += '<div class="rs-grid">' + issues.map(cardHtml).join('') + '</div>';
+        }
+        groups.forEach(function (g) {
+          var tag = depth === 0 ? 'h3' : 'h4';
+          var cls = depth === 0 ? 'rs-grp-h' : 'rs-grp-sub-h';
+          var d = Math.min(depth, 3);
+          html += '<div class="rs-grp rs-grp-d' + d + '">' +
+                    '<' + tag + ' class="' + cls + '">' + esc(g.name) +
+                      '<span class="rs-grp-cnt">' + countIssues(g) + ' ' + unit + '</span>' +
+                    '</' + tag + '>' +
+                    bodyHtml(g, depth + 1, unit) +
+                  '</div>';
+        });
+        return html || '<div class="rs-empty">暂无内容</div>';
+      }
+
       document.getElementById('rsCats').innerHTML = DATA.map(function (cat) {
-        var cards = (cat.jrnls || []).map(function (j) {
-          var cover = (j.images && j.images.length)
-            ? '<div class="rs-cover-wrap">' +
-                '<img class="rs-cover' + (j.adult ? ' rs-cover-blur' : '') + '" src="' + esc(j.images[0]) + '" alt="' + esc(j.name) + '" loading="lazy">' +
-                (j.adult ? '<span class="rs-adult-mask">🔞 点击查看</span>' : '') +
-              '</div>'
-            : '<div class="rs-cover-ph">暂无图片</div>';
-          var cnt = (j.images || []).length ? ' · ' + j.images.length + ' 张图片' : '';
-          return '<a class="rs-jrnl" href="res-detail.html?id=' + encodeURIComponent(j.id) + '">' +
-                   cover +
-                   '<div class="rs-jrnl-body">' +
-                     '<div class="rs-jrnl-name">' + esc(j.name) + '</div>' +
-                     '<div class="rs-jrnl-meta">' + esc(j.date) + cnt + '</div>' +
-                   '</div>' +
-                 '</a>';
-        }).join('');
+        var unit = String(cat.name).indexOf('期刊') === 0 ? '期' : '条';
         return '<section class="rs-cat" id="rs-' + esc(cat.name) + '">' +
-                 '<h2>' + esc(cat.name) + '（' + (cat.jrnls || []).length + '）</h2>' +
-                 '<div class="rs-grid">' + (cards || '<div class="rs-empty">暂无内容</div>') + '</div>' +
+                 '<h2>' + esc(cat.name) + '（' + countIssues(cat) + '）</h2>' +
+                 bodyHtml(cat, 0, unit) +
                '</section>';
       }).join('');
 
