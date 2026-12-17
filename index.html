@@ -88,6 +88,16 @@
       <!-- 二级搜索引擎 -->
       <div class="engine-list" id="engineList" role="tablist" aria-label="选择搜索引擎"></div>
       <p class="search-tip">按 <kbd>/</kbd> 聚焦搜索框 · 点击卡片可带词直达对应网站</p>
+      <p class="hero-stats" aria-label="全站访问与点击统计">
+        <span class="hs-live" aria-hidden="true"></span>
+        <span>总访问量 <b data-stat="pv">—</b></span>
+        <span class="hs-sep" aria-hidden="true">·</span>
+        <span>今日访问 <b data-stat="pvToday">—</b></span>
+        <span class="hs-sep" aria-hidden="true">·</span>
+        <span>总点击量 <b data-stat="clk">—</b></span>
+        <span class="hs-sep" aria-hidden="true">·</span>
+        <span>今日点击 <b data-stat="clkToday">—</b></span>
+      </p>
     </div>
 
     <!-- 分区卡片，由 JS 渲染 -->
@@ -102,6 +112,12 @@
         <a href="coop.html">商务合作</a>
       </div>
       <p>YuuToo资源导航站 · 持续整理中</p>
+      <div class="site-stats" role="group" aria-label="全站访问与点击统计">
+        <span class="ss-pill"><span class="ss-dot" aria-hidden="true"></span>总访问量 <b data-stat="pv">—</b></span>
+        <span class="ss-pill"><span class="ss-dot ss-today" aria-hidden="true"></span>今日访问 <b data-stat="pvToday">—</b></span>
+        <span class="ss-pill"><span class="ss-dot" aria-hidden="true"></span>总点击量 <b data-stat="clk">—</b></span>
+        <span class="ss-pill"><span class="ss-dot ss-today" aria-hidden="true"></span>今日点击 <b data-stat="clkToday">—</b></span>
+      </div>
     </footer>
   </div>
 
@@ -129,5 +145,6 @@
   <script src="assets/sites.js"></script>
   <script src="assets/app.js"></script>
   <script src="assets/digit-rain.js"></script>
+  <script src="assets/stats.js"></script>
 </body>
 </html>

@@ -890,3 +890,64 @@ kbd {
   .hero-scan { display: none; }
 }
 
+
+/* ============================================================
+ * 全站统计（访问量 / 点击量）：首页工具条 + 各页页脚
+ * ============================================================ */
+.hero-stats {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 4px 10px;
+  margin: 10px 0 0;
+  color: rgba(178, 199, 226, .5);
+  font-size: 11.5px; line-height: 1.6;
+  letter-spacing: .01em;
+}
+.hero-stats b {
+  color: #7dd3fc; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px rgba(56, 189, 248, .35);
+}
+.hero-stats .hs-sep { opacity: .32; }
+.hs-live {
+  flex: 0 0 auto;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, .85);
+  animation: hsPulse 1.9s ease-in-out infinite;
+}
+@keyframes hsPulse { 0%, 100% { opacity: 1; } 50% { opacity: .28; } }
+
+.site-stats {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: 7px 8px;
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+.site-stats span { margin: 0; }   /* 覆盖 .coop-footer span 的左右 margin */
+.site-stats .ss-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--sub);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.site-stats .ss-pill b {
+  color: var(--accent);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+}
+.site-stats .ss-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); opacity: .75;
+}
+.site-stats .ss-dot.ss-today { background: #34d399; opacity: 1; }
+[data-stats-err="1"] .site-stats b,
+[data-stats-err="1"] .hero-stats b { color: var(--sub); text-shadow: none; opacity: .55; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hs-live { animation: none; }
+}
