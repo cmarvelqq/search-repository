@@ -13,9 +13,10 @@
  *   期刊杂志
  *     ├─ Lingerie Plus → 条目 lingerie-plus
  *     ├─ Vogue         → 条目 vogue
- *     └─ FHM
- *          ├─ FHM Sweden      → 2026年11月号 fhm-sweden-2611 / 2026年12月号 fhm-sweden-2612
- *          └─ FHM New Zealand → 2026年12月号 fhm-newzealand-2612
+ *     ├─ FHM
+ *     │    ├─ FHM Sweden      → 2026年11月号 fhm-sweden-2611 / 2026年12月号 fhm-sweden-2612
+ *     │    └─ FHM New Zealand → 2026年12月号 fhm-newzealand-2612
+ *     └─ Asian Photography    → 2026年12月号 asian-photography-2612
  *   书籍分享
  *     └─ 条目 luodalun-tcm-family-health
  *   GitHub 周榜为 res.html 中的静态入口，与上面两类并列展示。
@@ -151,6 +152,29 @@ window.RS_DATA = [
                   { name: "夸克网盘（整刊 zip · FHM_New_Zealand_-_December_2026.zip）", url: "https://pan.quark.cn/s/76b40c7556b8", code: "" }
                 ]
               }
+            ]
+          }
+        ]
+      },
+
+      // ---------- 刊：Asian Photography（2026-12-21 按 H 盘 yuutoo 网站/Magazine/Aisan Photography/2612 素材新增） ----------
+      // 图片命名 assets/images/asian-photography/ASIAN-PHOTOGRAPHY-YYMM-N.jpg
+      {
+        name: "Asian Photography",
+        children: [
+          {
+            id: "asian-photography-2612",
+            name: "Asian Photography 2026年12月号",
+            short: "2026年12月号",
+            date: "2026-12-01",
+            desc: "《Asian Photography》亚洲摄影杂志 2026 年 12 月号（DECEMBER 2026，Vol. 38 · No. 12），封面+跨页高清图 2 张。\n\n本期封面人物 Sarang Gupta，以「HONESTY OVER POLISH」为题的 Pro-Profile 专访，封面造型采用红色雕塑感服装与宽檐帽，在暖红影调中呈现时装与影像的结合；AP Pro Profile 另一篇「THE NTH FRAME」聚焦时装摄影师 Mattia Holm——生于意大利撒丁岛、工作于欧洲、西亚与纽约，为 Numéro、Vogue 等刊物拍摄时装大片，擅长在画面中表现流动感与动作调度，跨页大图为三位模特身着垂坠粉色流苏服装的群像。\n\n本期专题还包括：Tips & Techs「THE FASHION LIGHTING PLAYBOOK」（时装布光手册）、「BREAK THE RULES: UNCONVENTIONAL PERSPECTIVES IN FASHION」（打破常规的时装视角）、「THE FUTURE OF FASHION IMAGERY: EVERYTHING BETWEEN THE LENS AND THE DIGITAL」（镜头与数字之间的时装影像未来），以及 POCO X8 Pro 对比 Redmi Note 17 Pro Max 5G、vivo X500 Pro Max 等新机评测。\n\n图片为杂志封面与内页跨页扫描，适合摄影与时尚爱好者收藏参考。网盘内为 12 月号整刊 zip（Asian_Photography_-_December_2026.zip，内含整刊 PDF）。",
+            specs: ["摄影杂志", "2026年12月号", "2 张图片", "封面+跨页"],
+            images: [
+              "assets/images/asian-photography/ASIAN-PHOTOGRAPHY-2612-1.jpg",
+              "assets/images/asian-photography/ASIAN-PHOTOGRAPHY-2612-2.jpg"
+            ],
+            pans: [
+              { name: "夸克网盘（整刊 zip · Asian_Photography_-_December_2026.zip）", url: "https://pan.quark.cn/s/909e6692e5e9", code: "" }
             ]
           }
         ]
