@@ -11,7 +11,7 @@
  *
  * 当前结构：
  *   期刊杂志
- *     ├─ Lingerie Plus → 条目 lingerie-plus
+ *     ├─ Lingerie Plus → 条目 lingerie-plus / 2026年12月号 lingerie-plus-2612
  *     ├─ Vogue         → 条目 vogue
  *     ├─ FHM
  *     │    ├─ FHM Sweden      → 2026年11月号 fhm-sweden-2611 / 2026年12月号 fhm-sweden-2612
@@ -61,6 +61,21 @@ window.RS_DATA = [
             adult: true,
             pans: [
               { name: "夸克网盘", url: "https://pan.quark.cn/s/55b152b62d42", code: "" }
+            ]
+          },
+          {
+            id: "lingerie-plus-2612",
+            name: "Lingerie Plus 2026年12月号",
+            short: "2026年12月号",
+            date: "2026-12-01",
+            desc: "《Lingerie Plus》内衣时尚写真杂志 2026 年 12 月号（DECEMBER 2026），高清封面图 1 张。\n\n图片为杂志封面电子版，适合收藏与拍摄参考。内容含成人向写真，未满 18 岁请勿浏览。网盘内为 12 月号整刊 zip（2612Lingerie_Plus_-_December_2026.zip，内含整刊 PDF）。",
+            specs: ["内衣时尚", "2026年12月号", "1 张图片", "高清封面"],
+            images: [
+              "assets/images/lingerie/LINGERIE-PLUS-2612-1.jpg"
+            ],
+            adult: true,
+            pans: [
+              { name: "夸克网盘（整刊 zip · 2612Lingerie_Plus_-_December_2026.zip）", url: "https://pan.quark.cn/s/7fd20d2fba35", code: "" }
             ]
           }
         ]
