@@ -16,7 +16,9 @@
  *     ├─ FHM
  *     │    ├─ FHM Sweden      → 2026年11月号 fhm-sweden-2611 / 2026年12月号 fhm-sweden-2612
  *     │    └─ FHM New Zealand → 2026年12月号 fhm-newzealand-2612
- *     └─ Asian Photography    → 2026年12月号 asian-photography-2612
+ *     ├─ Asian Photography   → 2026年12月号 asian-photography-2612
+ *     └─ Prestige
+ *          └─ Prestige Thailand → 2026年12月号 prestige-thailand-2612
  *   书籍分享
  *     └─ 条目 luodalun-tcm-family-health
  *   GitHub 周榜为 res.html 中的静态入口，与上面两类并列展示。
@@ -175,6 +177,34 @@ window.RS_DATA = [
             ],
             pans: [
               { name: "夸克网盘（整刊 zip · Asian_Photography_-_December_2026.zip）", url: "https://pan.quark.cn/s/909e6692e5e9", code: "" }
+            ]
+          }
+        ]
+      },
+
+      // ---------- 刊：Prestige（地区子刊：Prestige Thailand；2026-12-21 按 H 盘 yuutoo 网站/Magazine/Prestige/Prestige Thailand/2612 素材新增） ----------
+      // 图片命名 assets/images/prestige/PRESTIGE-THAILAND-YYMM-N.jpg
+      {
+        name: "Prestige",
+        children: [
+          {
+            name: "Prestige Thailand",
+            children: [
+              {
+                id: "prestige-thailand-2612",
+                name: "Prestige Thailand 2026年12月号",
+                short: "2026年12月号",
+                date: "2026-12-01",
+                desc: "《Prestige Thailand》泰国版高端生活方式杂志 2026 年 12 月号（DECEMBER 2026），封面+内页跨页高清图 2 张。\n\n本期为「THE GIVING ISSUE」节日特辑，封面人物 Davika Hoorne，并收录 Patek Philippe Gondolo 女装腕表专题、奢华生活与时尚报道。\n\n图片为杂志封面与内页跨页电子版，适合时尚与生活方式爱好者收藏参考。网盘内为 12 月号整刊 zip（Prestige_Thailand_-_December_2026.zip，内含整刊 PDF）。",
+                specs: ["时尚生活", "2026年12月号", "2 张图片", "封面+跨页"],
+                images: [
+                  "assets/images/prestige/PRESTIGE-THAILAND-2612-1.jpg",
+                  "assets/images/prestige/PRESTIGE-THAILAND-2612-2.jpg"
+                ],
+                pans: [
+                  { name: "夸克网盘（整刊 zip · Prestige_Thailand_-_December_2026.zip）", url: "https://pan.quark.cn/s/75cbe8ca822e", code: "" }
+                ]
+              }
             ]
           }
         ]
