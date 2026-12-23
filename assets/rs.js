@@ -223,6 +223,57 @@ window.RS_DATA = [
             ]
           }
         ]
+      },
+
+      // ---------- 刊：Playbabes（Playbabes Plus 68/69 期 + Special Edition；2026-12-23 按 H 盘 yuutoo 网站/Magazine/Playbabes 新增） ----------
+      // 图片 assets/images/playbabes/Playbabes-*.jpg；以后加期在 children 里续对象（id playbabes-plus-YYMM）
+      {
+        name: "Playbabes",
+        children: [
+          {
+            id: "playbabes-plus-2606",
+            name: "Playbabes Plus 第68期 2026年6月号",
+            short: "Plus 第68期 · 2026年6月",
+            date: "2026-06-01",
+            desc: "《Playbabes Plus》美国成人写真杂志（Mancave Playbabes 出版）2026 年 6 月号（Vol.68），封面+目录跨页高清图 1 张。\n\n封面人物为当月 Playbabe Tyla，蓝白人体彩绘造型；封面预告 Michaela Christine、Taylor Daniels、Sam Holly、Chelsea、Jules Lexus、Britni 等本期模特。\n\n目录页（CONTENTS）：Jules Lexus（P06）、Chelsea（P16，白色披纱阳台人像）、Michaela Christine（P24）、Sam Holly（P34）、Britni（P44）、Taylor Daniels（P52，梳妆台镜前写真）、Tela（P64）。\n\n图片为杂志跨页电子版，含全裸与成人向内容，未满 18 岁请勿浏览。网盘内为本期整刊 zip（Playbabes_Plus_-_Issue_68_-_June_2026.zip）。",
+            specs: ["男士杂志", "2026年6月号", "1 张图片", "高清跨页"],
+            images: [
+              "assets/images/playbabes/Playbabes-Plus-68-June-2026.jpg"
+            ],
+            adult: true,
+            pans: [
+              { name: "夸克网盘（整刊 zip · Playbabes_Plus_-_Issue_68_-_June_2026.zip）", url: "https://pan.quark.cn/s/926aa4c52394", code: "" }
+            ]
+          },
+          {
+            id: "playbabes-plus-2607",
+            name: "Playbabes Plus 第69期 2026年7月号",
+            short: "Plus 第69期 · 2026年7月",
+            date: "2026-07-01",
+            desc: "《Playbabes Plus》美国成人写真杂志 2026 年 7 月号（Issue 69），封面+封底跨页高清图 1 张。\n\n封面为沙滩椰青写真的当月 Playbabe Anna，封面配文 Michaela Isizzu、Anna Limon、Stormy Rose、Le Von Lux、Sammie 等；封底为 Mancave Playbabes 双人沙滩写真，并标注购买渠道 ZINIO / App Store / OnlyFans / Patreon。\n\n图片为杂志跨页电子版，含全裸与成人向内容，未满 18 岁请勿浏览。网盘内为本期整刊 zip（Playbabes_Plus_-_Issue_69_-_July_2026.zip）。",
+            specs: ["男士杂志", "2026年7月号", "1 张图片", "高清跨页"],
+            images: [
+              "assets/images/playbabes/Playbabes-Plus-69-July-2026.jpg"
+            ],
+            adult: true,
+            pans: []
+          },
+          {
+            id: "playbabes-special-winter-2026",
+            name: "Playbabes Special Edition Winter 2026",
+            short: "Special Edition · Winter 2026",
+            date: "2026-12-01",
+            desc: "《Playbabes》冬季特别版（Lingerie Special Edition，封面标注 DEC 2026 · VOL 49）2026 冬季刊，封面+封底跨页高清图 1 张。\n\n封面人物为当月 Playbabe Lola Griener，红色短上衣配红色内衣与红色长袜，副标题「THE KIND OF GIRL YOU DON'T FIND TWICE IN ONE LIFETIME」；封面同时介绍 Kaeli Nicole、Alyssa Mei Liu、Tessa Mazin、Neesy Rizzo、Callie Jane、Cristina。\n\n封底为海滩阳光下的电子刊展示，并标注 ZINIO / App Store 等购买渠道。\n\n图片为杂志跨页电子版，含内衣写真与成人向内容，未满 18 岁请勿浏览。网盘内为本期整刊 zip（Playbabes_Special_Edition_-_Winter_2026.zip）。",
+            specs: ["男士杂志", "冬季特别版", "1 张图片", "高清跨页"],
+            images: [
+              "assets/images/playbabes/Playbabes-Special-Winter-2026.jpg"
+            ],
+            adult: true,
+            pans: [
+              { name: "夸克网盘（整刊 zip · Playbabes_Special_Edition_-_Winter_2026.zip）", url: "https://pan.quark.cn/s/f8bd2c8b9999", code: "" }
+            ]
+          }
+        ]
       }
     ]
   },
